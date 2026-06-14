@@ -1,0 +1,101 @@
+{
+  "_schema": "ULCT Markov Morphology Engine v1.0",
+  "_description": "Generates English words from a morphological Markov chain. Transitions are regex‑filtered and taxonomy‑weighted, aligned with ULCT 02_core_morphology.",
+  "_source_taxonomy": "Path/To/02_core_morphology.json",
+
+  "meta": {
+    "corpus": "webster-unabridged-2025",
+    "max_length": 20,
+    "min_frequency": 2,
+    "seed": null
+  },
+
+  "taxonomy": {
+    "prefix_classes": ["negation", "repetition", "direction", "intensity", "time"],
+    "root_semantic_fields": ["motion", "emotion", "body", "cognition", "physical_object"],
+    "suffix_classes": ["plural", "tense_past", "tense_continuous", "agentive", "abstract_noun"],
+    "compound_types": ["noun_noun", "adj_noun", "verb_adverb"]
+  },
+
+  "morphological_states": {
+    "start": {
+      "type": "entry",
+      "transitions": [
+        { "target": "prefix",   "weight": 0.25, "regex": "^(un|re|pre|dis|over|under)" },
+        { "target": "root",     "weight": 0.75, "regex": "^[a-z]{3,}" }
+      ]
+    },
+
+    "prefix": {
+      "type": "optional_morpheme",
+      "require": true,
+      "taxonomy_tag": "prefix_classes",
+      "transitions": [
+        { "target": "root",     "weight": 0.9, "regex": "[a-z]+$" },
+        { "target": "prefix",   "weight": 0.1, "regex": "^(un|re|pre|dis|over|under)", "comment": "stacked prefixes, max 2" }
+      ],
+      "sub_nodes": {
+        "over": { "regex": "^over", "meaning": "excessive", "example": "overeat" },
+        "under": { "regex": "^under", "meaning": "insufficient", "example": "underestimate" }
+      }
+    },
+
+    "root": {
+      "type": "obligatory",
+      "taxonomy_tag": "root_semantic_fields",
+      "transitions": [
+        { "target": "suffix",   "weight": 0.6, "regex": "(ing|ed|s|er|tion|ment|ness|ity|ous|ive)$" },
+        { "target": "compound_link", "weight": 0.1, "regex": "-" },
+        { "target": "end",      "weight": 0.3, "regex": "$" }
+      ],
+      "regex_bank": {
+        "motion":      "^(run|jump|move|driv|fly|swim)",
+        "emotion":     "^(hap|sad|angr|fear|joy|lov)",
+        "body":        "^(hand|head|foot|heart|arm)",
+        "cognition":   "^(think|know|mem|mind|believ)",
+        "physical_object": "^(build|tool|book|tabl|stone)"
+      }
+    },
+
+    "suffix": {
+      "type": "optional_morpheme",
+      "taxonomy_tag": "suffix_classes",
+      "transitions": [
+        { "target": "suffix",   "weight": 0.2, "regex": "(s|ly|ness|ment|ation)", "comment": "derivational stacking" },
+        { "target": "end",      "weight": 0.8, "regex": "$" }
+      ],
+      "sub_nodes": {
+        "past":       { "regex": "ed$", "meaning": "past_tense" },
+        "continuous": { "regex": "ing$", "meaning": "continuous" },
+        "plural":     { "regex": "s$", "meaning": "plural" },
+        "agentive":   { "regex": "er$", "meaning": "person_who" }
+      }
+    },
+
+    "compound_link": {
+      "type": "junction",
+      "transitions": [
+        { "target": "root",     "weight": 1.0, "regex": "^[a-z]{3,}", "comment": "second root, e.g. fire-fighter" }
+      ]
+    },
+
+    "end": {
+      "type": "terminal",
+      "action": "finalize_word"
+    }
+  },
+
+  "global_constraints": {
+    "max_prefixes": 2,
+    "max_suffixes": 3,
+    "disallowed_sequences": ["e e", "s s s"],
+    "phonotactic_regex": "(?![bcdfghjklmnpqrstvwxz]{5})(?![aeiou]{3})",
+    "dictionary_validator": true
+  },
+
+  "output_format": {
+    "word": "string",
+    "morph_parse": [{"morpheme": "", "type": "", "taxonomy": ""}],
+    "probability": "float"
+  }
+}

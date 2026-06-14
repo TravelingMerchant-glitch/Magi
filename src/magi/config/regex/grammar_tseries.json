@@ -1,0 +1,336 @@
+{
+  "_schema": "ULCT Grammar Hierarchy v1.0",
+  "_description": "Hierarchical grammar taxonomy for narrative generation. Each node encodes a linguistic choice with T‑level constraints and semantic effects. Designed as the final filler enum for educational chatbot responses.",
+  "_alignment": "PT01-PT07 + 6W1H axes + T0-M progression",
+
+  "grammar_tree": {
+
+    "L1_graphology": {
+      "description": "Written form: punctuation, capitalization, symbols, digital markers",
+      "features": {
+        "sentence_boundary": {
+          "values": {
+            "period_end":         {"t_levels": ["T0","T1","T2","T3","M"], "effect": "finality", "form": "."},
+            "question_mark":      {"t_levels": ["T0","T1","T2","T3","M"], "effect": "interrogative", "form": "?"},
+            "exclamation":        {"t_levels": ["T1","T2","T3","M"], "effect": "emphasis", "form": "!"},
+            "ellipsis":           {"t_levels": ["T2","T3","M"], "effect": "trailing_thought", "form": "..."},
+            "dash_interrupt":     {"t_levels": ["T3","M"], "effect": "interruption", "form": "—"}
+          }
+        },
+        "internal_punctuation": {
+          "values": {
+            "comma_list":         {"t_levels": ["T1","T2","T3","M"], "effect": "enumeration"},
+            "semicolon_join":     {"t_levels": ["T2","T3","M"], "effect": "clause_linking"},
+            "colon_explain":      {"t_levels": ["T2","T3","M"], "effect": "elaboration"},
+            "parenthetical":      {"t_levels": ["T3","M"], "effect": "aside", "form": "(...)"},
+            "em_dash_pair":       {"t_levels": ["T3","M"], "effect": "emphasis_interruption", "form": "—...—"}
+          }
+        },
+        "capitalization": {
+          "values": {
+            "proper_nouns":       {"t_levels": ["T1","T2","T3","M"], "effect": "specificity"},
+            "sentence_initial":   {"t_levels": ["T0","T1","T2","T3","M"], "effect": "boundary"},
+            "all_caps":           {"t_levels": ["T2","T3","M"], "effect": "shouting_emphasis"},
+            "title_case":         {"t_levels": ["T2","T3","M"], "effect": "formal_heading"}
+          }
+        },
+        "digital_markers": {
+          "values": {
+            "hashtag":            {"t_levels": ["T1","T2","T3","M"], "effect": "topic_tagging", "form": "#..."},
+            "at_mention":         {"t_levels": ["T1","T2","T3","M"], "effect": "directing", "form": "@..."},
+            "emoji":              {"t_levels": ["T0","T1"], "effect": "emotional_coloring"},
+            "url_link":           {"t_levels": ["T2","T3","M"], "effect": "referencing"}
+          }
+        }
+      }
+    },
+
+    "L2_morphology": {
+      "description": "Word formation: affixes, compounding, inflection, derivation",
+      "features": {
+        "inflection": {
+          "values": {
+            "plural_s":           {"t_levels": ["T0","T1","T2","T3","M"], "effect": "plurality", "form": "-s/-es"},
+            "past_ed":            {"t_levels": ["T1","T2","T3","M"], "effect": "past_tense", "form": "-ed"},
+            "continuous_ing":     {"t_levels": ["T1","T2","T3","M"], "effect": "ongoing_action", "form": "-ing"},
+            "comparative_er":     {"t_levels": ["T2","T3","M"], "effect": "comparison", "form": "-er"},
+            "superlative_est":    {"t_levels": ["T2","T3","M"], "effect": "superlative", "form": "-est"},
+            "irregular_forms":    {"t_levels": ["T2","T3","M"], "effect": "irregular_inflection"}
+          }
+        },
+        "derivation": {
+          "values": {
+            "nominalizer_tion":   {"t_levels": ["T2","T3","M"], "effect": "process_to_noun", "form": "-tion/-sion"},
+            "agentive_er":        {"t_levels": ["T1","T2","T3","M"], "effect": "agent", "form": "-er"},
+            "adjective_able":     {"t_levels": ["T2","T3","M"], "effect": "capability", "form": "-able/-ible"},
+            "negation_un":        {"t_levels": ["T1","T2","T3","M"], "effect": "negation", "form": "un-"},
+            "reversal_dis":       {"t_levels": ["T2","T3","M"], "effect": "reversal", "form": "dis-"},
+            "adverb_ly":          {"t_levels": ["T1","T2","T3","M"], "effect": "manner_adverb", "form": "-ly"}
+          }
+        },
+        "compounding": {
+          "values": {
+            "noun_noun":          {"t_levels": ["T1","T2","T3","M"], "effect": "entity_compound", "form": "N+N"},
+            "adj_noun":           {"t_levels": ["T1","T2","T3","M"], "effect": "attributive_compound", "form": "ADJ+N"},
+            "verb_noun":          {"t_levels": ["T2","T3","M"], "effect": "purpose_compound", "form": "V+N"},
+            "three_part_compound":{"t_levels": ["T3","M"], "effect": "complex_entity", "form": "N+N+N"}
+          }
+        },
+        "prefix_semantic": {
+          "values": {
+            "time_pre":           {"t_levels": ["T2","T3","M"], "effect": "before", "forms": ["pre-","fore-","ante-"]},
+            "time_post":          {"t_levels": ["T2","T3","M"], "effect": "after", "forms": ["post-","after-"]},
+            "location_sub":       {"t_levels": ["T2","T3","M"], "effect": "under", "forms": ["sub-","under-","hypo-"]},
+            "location_super":     {"t_levels": ["T2","T3","M"], "effect": "above", "forms": ["super-","over-","hyper-"]},
+            "size_micro":         {"t_levels": ["T3","M"], "effect": "small", "forms": ["micro-","mini-"]},
+            "size_macro":         {"t_levels": ["T3","M"], "effect": "large", "forms": ["macro-","mega-"]}
+          }
+        }
+      }
+    },
+
+    "L3_lexical": {
+      "description": "Word classes, vocabulary selection, frequency bands, register",
+      "features": {
+        "pos_category": {
+          "values": {
+            "noun_concrete":      {"t_levels": ["T0","T1","T2","T3","M"], "effect": "tangible_entity"},
+            "noun_abstract":      {"t_levels": ["T2","T3","M"], "effect": "intangible_concept"},
+            "verb_action":        {"t_levels": ["T0","T1","T2","T3","M"], "effect": "physical_action"},
+            "verb_state":         {"t_levels": ["T2","T3","M"], "effect": "state_of_being"},
+            "verb_cognition":     {"t_levels": ["T3","M"], "effect": "mental_process"},
+            "adj_descriptive":    {"t_levels": ["T1","T2","T3","M"], "effect": "quality_attribution"},
+            "adj_technical":      {"t_levels": ["T3","M"], "effect": "specialized_description"},
+            "adv_manner":         {"t_levels": ["T2","T3","M"], "effect": "how_something_occurs"},
+            "adv_stance":         {"t_levels": ["T3","M"], "effect": "speaker_attitude"}
+          }
+        },
+        "register_level": {
+          "values": {
+            "informal_colloquial":{"t_levels": ["T0","T1"], "effect": "casual_context"},
+            "neutral_standard":   {"t_levels": ["T1","T2","T3","M"], "effect": "general_context"},
+            "formal_academic":    {"t_levels": ["T3","M"], "effect": "expert_context"},
+            "technical_domain":   {"t_levels": ["T3","M"], "effect": "specialized_context"}
+          }
+        },
+        "frequency_band": {
+          "values": {
+            "high_freq_1k":       {"t_levels": ["T0","T1"], "effect": "basic_vocabulary"},
+            "mid_freq_3k":        {"t_levels": ["T1","T2"], "effect": "intermediate_vocabulary"},
+            "mid_freq_5k":        {"t_levels": ["T2","T3"], "effect": "upper_intermediate"},
+            "low_freq_10k":       {"t_levels": ["T3"], "effect": "advanced_vocabulary"},
+            "rare_technical":     {"t_levels": ["M"], "effect": "mastery_vocabulary"}
+          }
+        }
+      }
+    },
+
+    "L4_syntax": {
+      "description": "Phrase structure, clause types, sentence patterns, complexity",
+      "features": {
+        "clause_type": {
+          "values": {
+            "simple_independent": {"t_levels": ["T0","T1","T2"], "effect": "single_proposition", "form": "SVO"},
+            "compound_coordinate": {"t_levels": ["T1","T2","T3"], "effect": "joined_propositions", "form": "SVO + SVO"},
+            "complex_subordinate":{"t_levels": ["T2","T3","M"], "effect": "hierarchical_propositions", "form": "MAIN + SUB"},
+            "compound_complex":   {"t_levels": ["T3","M"], "effect": "multi_layered", "form": "MAIN+SUB + MAIN+SUB"}
+          }
+        },
+        "phrase_structure": {
+          "values": {
+            "simple_np":          {"t_levels": ["T0","T1"], "effect": "basic_reference", "form": "DET+N"},
+            "modified_np":        {"t_levels": ["T1","T2","T3"], "effect": "specified_reference", "form": "DET+ADJ+N"},
+            "complex_np":         {"t_levels": ["T3","M"], "effect": "fully_specified", "form": "DET+ADJ+N+PP+REL"},
+            "prepositional_pp":   {"t_levels": ["T1","T2","T3","M"], "effect": "spatial_temporal"},
+            "embedded_pp":        {"t_levels": ["T3","M"], "effect": "nested_location", "form": "PP+PP+PP"}
+          }
+        },
+        "voice": {
+          "values": {
+            "active":             {"t_levels": ["T0","T1","T2","T3","M"], "effect": "agent_focus"},
+            "passive_agentive":   {"t_levels": ["T2","T3","M"], "effect": "patient_focus"},
+            "passive_agentless":  {"t_levels": ["T2","T3","M"], "effect": "process_focus"},
+            "middle_voice":       {"t_levels": ["T3","M"], "effect": "spontaneous_process"}
+          }
+        },
+        "tense_aspect": {
+          "values": {
+            "present_simple":     {"t_levels": ["T0","T1","T2","T3","M"], "effect": "general_truth"},
+            "present_continuous": {"t_levels": ["T1","T2","T3","M"], "effect": "ongoing_now"},
+            "past_simple":        {"t_levels": ["T1","T2","T3","M"], "effect": "completed_past"},
+            "present_perfect":    {"t_levels": ["T2","T3","M"], "effect": "past_relevance"},
+            "past_perfect":       {"t_levels": ["T3","M"], "effect": "prior_to_past"},
+            "future_will":        {"t_levels": ["T2","T3","M"], "effect": "prediction_intention"},
+            "future_going_to":    {"t_levels": ["T1","T2","T3"], "effect": "planned_future"}
+          }
+        },
+        "modality": {
+          "values": {
+            "epistemic_may":      {"t_levels": ["T2","T3","M"], "effect": "possibility"},
+            "epistemic_must":     {"t_levels": ["T2","T3","M"], "effect": "certainty"},
+            "deontic_should":     {"t_levels": ["T2","T3","M"], "effect": "obligation"},
+            "deontic_must":       {"t_levels": ["T3","M"], "effect": "necessity"},
+            "dynamic_can":        {"t_levels": ["T1","T2","T3","M"], "effect": "ability"},
+            "hypothetical_would": {"t_levels": ["T3","M"], "effect": "conditional_result"}
+          }
+        }
+      }
+    },
+
+    "L5_semantics": {
+      "description": "Proposition types, event structures, thematic roles, meaning relations",
+      "features": {
+        "proposition_type": {
+          "values": {
+            "state_proposition":  {"t_levels": ["T0","T1","T2","T3","M"], "effect": "static_situation"},
+            "event_proposition":  {"t_levels": ["T1","T2","T3","M"], "effect": "dynamic_situation"},
+            "causal_proposition": {"t_levels": ["T2","T3","M"], "effect": "cause_effect"},
+            "comparative_prop":   {"t_levels": ["T2","T3","M"], "effect": "comparison"},
+            "conditional_prop":   {"t_levels": ["T3","M"], "effect": "hypothetical"},
+            "evaluative_prop":    {"t_levels": ["T3","M"], "effect": "judgment"}
+          }
+        },
+        "thematic_roles": {
+          "values": {
+            "agent":              {"t_levels": ["T1","T2","T3","M"], "effect": "intentional_actor"},
+            "patient":            {"t_levels": ["T1","T2","T3","M"], "effect": "affected_entity"},
+            "experiencer":        {"t_levels": ["T2","T3","M"], "effect": "sensory_cognitive"},
+            "instrument":         {"t_levels": ["T2","T3","M"], "effect": "means"},
+            "beneficiary":        {"t_levels": ["T2","T3","M"], "effect": "recipient"},
+            "location":           {"t_levels": ["T1","T2","T3","M"], "effect": "spatial_setting"},
+            "source_goal":        {"t_levels": ["T3","M"], "effect": "path_endpoints"}
+          }
+        },
+        "event_structure": {
+          "values": {
+            "simple_event":       {"t_levels": ["T0","T1","T2"], "effect": "single_event"},
+            "caused_event":       {"t_levels": ["T2","T3","M"], "effect": "triggered_event"},
+            "process":            {"t_levels": ["T2","T3","M"], "effect": "unfolding_change"},
+            "accomplishment":     {"t_levels": ["T3","M"], "effect": "telic_process"},
+            "achievement":        {"t_levels": ["T3","M"], "effect": "instantaneous_change"}
+          }
+        },
+        "semantic_relations": {
+          "values": {
+            "synonymy":           {"t_levels": ["T2","T3","M"], "effect": "similar_meaning"},
+            "antonymy":           {"t_levels": ["T2","T3","M"], "effect": "opposition"},
+            "hyponymy":           {"t_levels": ["T2","T3","M"], "effect": "specific_is_a"},
+            "meronymy":           {"t_levels": ["T3","M"], "effect": "part_whole"},
+            "entailment":         {"t_levels": ["T3","M"], "effect": "logical_consequence"},
+            "presupposition":     {"t_levels": ["T3","M"], "effect": "background_assumption"}
+          }
+        }
+      }
+    },
+
+    "L6_pragmatics": {
+      "description": "Speech acts, implicature, contextual moves, politeness",
+      "features": {
+        "speech_act": {
+          "values": {
+            "assertion":          {"t_levels": ["T0","T1","T2","T3","M"], "effect": "stating_fact"},
+            "question_polar":     {"t_levels": ["T0","T1","T2","T3","M"], "effect": "yes_no_inquiry"},
+            "question_wh":        {"t_levels": ["T1","T2","T3","M"], "effect": "open_inquiry"},
+            "directive":          {"t_levels": ["T1","T2","T3","M"], "effect": "getting_action"},
+            "commissive":         {"t_levels": ["T2","T3","M"], "effect": "committing"},
+            "expressive":         {"t_levels": ["T1","T2","T3","M"], "effect": "emotional_expression"},
+            "declaration":        {"t_levels": ["T3","M"], "effect": "world_changing"}
+          }
+        },
+        "politeness_strategy": {
+          "values": {
+            "bald_on_record":     {"t_levels": ["T0","T1"], "effect": "direct"},
+            "positive_politeness": {"t_levels": ["T1","T2","T3"], "effect": "solidarity"},
+            "negative_politeness": {"t_levels": ["T2","T3","M"], "effect": "deference"},
+            "off_record_hint":    {"t_levels": ["T3","M"], "effect": "indirect"}
+          }
+        },
+        "implicature_type": {
+          "values": {
+            "scalar_implicature": {"t_levels": ["T3","M"], "effect": "quantity_inference"},
+            "relevance_implicature": {"t_levels": ["T3","M"], "effect": "contextual_inference"},
+            "manner_implicature": {"t_levels": ["T3","M"], "effect": "style_signal"}
+          }
+        },
+        "contextual_marker": {
+          "values": {
+            "hedge":              {"t_levels": ["T2","T3","M"], "effect": "uncertainty", "forms": ["maybe","perhaps","sort of"]},
+            "booster":            {"t_levels": ["T2","T3","M"], "effect": "certainty", "forms": ["definitely","clearly","obviously"]},
+            "discourse_filler":   {"t_levels": ["T0","T1"], "effect": "thinking_pause", "forms": ["um","uh","like"]},
+            "topic_shifter":      {"t_levels": ["T2","T3"], "effect": "transition", "forms": ["anyway","so","moving on"]}
+          }
+        }
+      }
+    },
+
+    "L7_discourse": {
+      "description": "Coherence, cohesion, turn-taking, topic structure",
+      "features": {
+        "cohesion_device": {
+          "values": {
+            "pronoun_reference":  {"t_levels": ["T1","T2","T3","M"], "effect": "anaphora"},
+            "definite_reference": {"t_levels": ["T2","T3","M"], "effect": "known_entity"},
+            "substitution":       {"t_levels": ["T2","T3","M"], "effect": "replacement", "forms": ["one","do so"]},
+            "ellipsis":           {"t_levels": ["T3","M"], "effect": "omission"},
+            "lexical_repetition": {"t_levels": ["T1","T2","T3","M"], "effect": "reinforcement"},
+            "conjunction":        {"t_levels": ["T1","T2","T3","M"], "effect": "logical_link"}
+          }
+        },
+        "discourse_relation": {
+          "values": {
+            "elaboration":        {"t_levels": ["T1","T2","T3","M"], "effect": "detail_expansion"},
+            "contrast":           {"t_levels": ["T2","T3","M"], "effect": "opposition"},
+            "cause_effect":       {"t_levels": ["T2","T3","M"], "effect": "causal_chain"},
+            "temporal_sequence":  {"t_levels": ["T1","T2","T3","M"], "effect": "time_ordering"},
+            "exemplification":    {"t_levels": ["T2","T3","M"], "effect": "instance"},
+            "concession":         {"t_levels": ["T3","M"], "effect": "counter_expectation"}
+          }
+        },
+        "topic_management": {
+          "values": {
+            "topic_introduction": {"t_levels": ["T1","T2","T3","M"], "effect": "new_topic"},
+            "topic_continuation": {"t_levels": ["T1","T2","T3","M"], "effect": "maintaining"},
+            "topic_shift":        {"t_levels": ["T2","T3","M"], "effect": "changing"},
+            "topic_return":       {"t_levels": ["T3","M"], "effect": "resuming"},
+            "topic_digression":   {"t_levels": ["T3","M"], "effect": "aside"}
+          }
+        },
+        "turn_taking": {
+          "values": {
+            "turn_yield":         {"t_levels": ["T1","T2","T3","M"], "effect": "handing_over"},
+            "turn_hold":          {"t_levels": ["T2","T3","M"], "effect": "continuing"},
+            "turn_take":          {"t_levels": ["T2","T3","M"], "effect": "interrupting"},
+            "backchannel":        {"t_levels": ["T1","T2"], "effect": "listening_signal", "forms": ["mm","right","yeah"]}
+          }
+        }
+      }
+    }
+  },
+
+  "generation_constraints": {
+    "description": "Cross-cutting rules for combining grammar features in narrative generation",
+    "feature_combinations": {
+      "canonical": {
+        "narrative_explanation": {
+          "required": ["L4.clause_type=simple_independent", "L5.proposition_type=state_proposition"],
+          "optional": ["L4.modality=epistemic_may", "L6.contextual_marker=hedge"]
+        },
+        "technical_description": {
+          "required": ["L3.pos_category=noun_concrete", "L4.voice=active", "L5.thematic_roles=agent"],
+          "optional": ["L3.register_level=technical_domain", "L2.derivation=nominalizer_tion"]
+        },
+        "definition_answer": {
+          "required": ["L5.proposition_type=state_proposition", "L5.semantic_relations=hyponymy"],
+          "optional": ["L7.discourse_relation=elaboration"]
+        }
+      }
+    },
+    "t_level_accumulation": {
+      "T0": ["L1.graphology.sentence_boundary=period_end", "L3.lexical.pos_category=noun_concrete|verb_action"],
+      "T1": ["+ L2.morphology.inflection=plural_s|past_ed", "+ L7.discourse.cohesion_device=pronoun_reference|lexical_repetition"],
+      "T2": ["+ L4.syntax.clause_type=complex_subordinate", "+ L5.semantics.proposition_type=causal_proposition"],
+      "T3": ["+ L6.pragmatics.speech_act=commissive", "+ L4.syntax.modality=hypothetical_would"],
+      "M":  ["+ ALL", "+ creative deviation from canonical patterns"]
+    }
+  }
+}

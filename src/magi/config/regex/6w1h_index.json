@@ -1,0 +1,199 @@
+{
+  "index_name": "6W1H Hexagonal Index with Enumeration & Dimensional Expansion",
+  "version": "2.0",
+  "description": "A hexagonal model of 6W1H (What, Where, When, Why, Who, How) with Which at the center. Each edge maps to a formal English composition enumeration parameter. Step lengths (short, medium, long) control dimensional expansion (0D → 1D → nD). Cross-domain inheritance connects Adjective, Grammatical, and Ephemeral/Semantic/Temporal/Narrative domains.",
+  
+  "hexagon": {
+    "layout": "clockwise",
+    "nodes": ["what", "who", "where", "when", "why", "how"],
+    "center": "which",
+    "adjacent_pairs": [
+      ["what", "how"],
+      ["what", "who"],
+      ["who", "where"],
+      ["where", "when"],
+      ["when", "why"],
+      ["why", "how"]
+    ],
+    "edges": {
+      "what_how": {
+        "parameter": "list",
+        "description": "Enumerating attributes or steps",
+        "example": "What parts? How arranged? First the base, second the stem."
+      },
+      "what_who": {
+        "parameter": "classification",
+        "description": "Grouping agents or entities by type",
+        "example": "What kinds of people? Three categories: owners, managers, workers."
+      },
+      "who_where": {
+        "parameter": "spatial",
+        "description": "Ordering by location or proximity",
+        "example": "Who is where? Above all in cities, then suburbs, finally rural."
+      },
+      "where_when": {
+        "parameter": "sequence",
+        "description": "Chronological or stepwise ordering",
+        "example": "Where first? When later? From here to there over time."
+      },
+      "when_why": {
+        "parameter": "cause_effect",
+        "description": "Causal chains over time",
+        "example": "When rain falls, why? Primary cause X, consequently Y, finally Z."
+      },
+      "why_how": {
+        "parameter": "problem_solution",
+        "description": "Problem-to-method enumeration",
+        "example": "Why the issue? How to fix? First identify, second analyze, third resolve."
+      }
+    }
+  },
+
+  "dimensional_expansion": {
+    "rule": "Enumeration step length increases dimensionality from point (0D) to line (1D) to volume/field (nD). Recursion allows nesting.",
+    "step_length_mapping": {
+      "short": {
+        "item_count": "2-3",
+        "dimension": "0D → 1D",
+        "geometry": "point to line",
+        "example": "First X, then Y."
+      },
+      "medium": {
+        "item_count": "4-6",
+        "dimension": "1D → 2D",
+        "geometry": "line to plane",
+        "example": "First, second, third, fourth, fifth."
+      },
+      "long": {
+        "item_count": "7+",
+        "dimension": "2D → nD",
+        "geometry": "plane to volume/field",
+        "example": "Step 1 through 20; categories A through Z."
+      }
+    },
+    "recursion": true,
+    "recursion_example": "A list item contains its own sublist (e.g., enumeration inside enumeration), generating higher-dimensional structures."
+  },
+
+  "domains": [
+    {
+      "name": "adjective",
+      "file_reference": "adjective_domain.json",
+      "description": "Answers that describe or modify nouns: what kind, which one, how many.",
+      "primary_interrogatives": ["what", "which", "how"],
+      "secondary_interrogatives": ["who", "where", "when"],
+      "enumeration_parameters": ["list", "classification", "priority"],
+      "dimensional_behavior": "Short enumerations yield basic attributes (red/blue/green); long enumerations yield complex adjective clusters (old, broken, wooden, Italian, racing).",
+      "connects_to": ["grammatical", "ephemeral_semantic_temporal_narrative"],
+      "inheritance": "Adjective answers feed into grammatical comparison (-er/-est) and ephemeral state description."
+    },
+    {
+      "name": "grammatical",
+      "file_reference": "grammatical_domain.json",
+      "description": "Answers about syntax, morphology, function words, and sentence structure.",
+      "primary_interrogatives": ["what", "how", "where", "when"],
+      "secondary_interrogatives": ["which", "why"],
+      "enumeration_parameters": ["sequence", "classification", "priority"],
+      "dimensional_behavior": "Short enumerations list morphemes (walk, walked, walking); long enumerations describe entire paradigm tables or clause hierarchies.",
+      "connects_to": ["adjective", "ephemeral_semantic_temporal_narrative"],
+      "inheritance": "Grammatical rules apply to adjective inflection and temporal marking in narrative."
+    },
+    {
+      "name": "ephemeral_semantic_temporal_narrative",
+      "file_reference": "ephemeral_semantic_temporal_narrative.json",
+      "description": "Answers about temporary states (ephemeral), meaning (semantic), time reference (temporal), and story structure (narrative).",
+      "primary_interrogatives": ["when", "why", "how", "what"],
+      "secondary_interrogatives": ["where", "which", "who"],
+      "subdomains": [
+        {
+          "name": "ephemeral",
+          "enumeration_parameters": ["list", "priority"],
+          "example_short": "How do you feel? Tired, hungry, happy.",
+          "example_long": "All possible moods: elated, calm, anxious, bored, excited, sleepy, ..."
+        },
+        {
+          "name": "semantic",
+          "enumeration_parameters": ["classification", "comparison"],
+          "example_medium": "What does 'bank' mean? Four senses: river side, financial institution, to tilt, to rely upon."
+        },
+        {
+          "name": "temporal",
+          "enumeration_parameters": ["sequence", "cause_effect"],
+          "example_long": "When did events occur? First in 2001, then 2005, then 2010, through 2025."
+        },
+        {
+          "name": "narrative",
+          "enumeration_parameters": ["sequence", "problem_solution", "cause_effect"],
+          "example_recursive": "Why did the hero leave? Because X. How did X happen? First Y, then Z. When did Z occur? At dawn. What happened at dawn? The inciting event. Why that event? (loop back)"
+        }
+      ],
+      "connects_to": ["adjective", "grammatical"],
+      "inheritance": "Ephemeral states are often adjectives; narrative time uses grammatical tense; semantic meaning determines adjective selection."
+    }
+  ],
+
+  "enumeration_parameter_definitions": {
+    "list": "Simple unordered or ordered enumeration (bullet points, numbers, commas).",
+    "sequence": "Chronological or procedural order (first, second, then, finally).",
+    "spatial": "Location-based ordering (above, below, left, right, inside, outside).",
+    "classification": "Grouping into types, kinds, or categories.",
+    "comparison": "Similarities and differences (similarly, likewise, on the other hand).",
+    "cause_effect": "Causal chains (therefore, consequently, as a result).",
+    "problem_solution": "Issue and resolution (one problem is, to solve this).",
+    "priority": "Importance ordering (most importantly, primarily, above all)."
+  },
+
+  "cross_domain_inheritance": {
+    "adjective_to_grammatical": {
+      "via": "comparative/superlative inflection (-er, -est) and degree modifiers (very, quite)",
+      "example": "tall → taller → tallest (grammatical morphology on adjective stem)"
+    },
+    "adjective_to_ephemeral": {
+      "via": "transient adjectives describe temporary states",
+      "example": "How do you feel? → Tired (adjective answer, ephemeral subdomain)"
+    },
+    "grammatical_to_temporal": {
+      "via": "tense and aspect markers encode narrative time",
+      "example": "walked (past tense) answers 'when' in narrative domain"
+    },
+    "grammatical_to_adjective": {
+      "via": "participial adjectives derived from verb morphology",
+      "example": "break → broken (past participle) used as adjective"
+    },
+    "narrative_to_causal": {
+      "via": "story 'why' questions answered by causal chains",
+      "example": "Why did the hero leave? Because the villain attacked (cause-effect)"
+    }
+  },
+
+  "step_length_examples_by_domain": [
+    {
+      "domain": "adjective",
+      "short": { "chain": ["what"], "example": "What color? Red, blue, green." },
+      "medium": { "chain": ["what", "which"], "example": "What material? Which age? Old, wooden, Victorian." },
+      "long": { "chain": ["who", "what", "which", "how"], "example": "Whose? What make? Which condition? How damaged? Maria's broken, rusty, Italian, racing scooter." }
+    },
+    {
+      "domain": "grammatical",
+      "short": { "chain": ["what"], "example": "What tense? Past, present, future." },
+      "medium": { "chain": ["what", "how"], "example": "What verb? How conjugated? Walk → walked, walking, walks." },
+      "long": { "chain": ["which", "what", "how", "where"], "example": "Which paradigm? What person? How marked? Where placed? Full Latin conjugation table." }
+    },
+    {
+      "domain": "ephemeral_semantic_temporal_narrative",
+      "short": { "chain": ["when"], "example": "When? Morning, noon, night." },
+      "medium": { "chain": ["when", "why"], "example": "When did it fail? Why? First in 2001 due to X, then 2005 due to Y." },
+      "long": { "chain": ["why", "how", "where", "when", "what"], "example": "Full narrative causal chain with 7+ enumerated steps." }
+    }
+  ],
+
+  "citations": [
+    "Connors, R. J. (1981). The Rise and Fall of the Modes of Discourse.",
+    "Kinneavy, J. L. (1971). A Theory of Discourse.",
+    "Quirk et al. (1985). A Comprehensive Grammar of the English Language – enumeration and listing.",
+    "Halliday, M. A. K. (1994). An Introduction to Functional Grammar – clause complexes and sequences.",
+    "Labov, W. (1972). Language in the Inner City – narrative structure.",
+    "6W1H in journalism and problem-solving frameworks.",
+    "Dixon, R.M.W. (2004). Adjective classes in typological perspective."
+  ]
+}

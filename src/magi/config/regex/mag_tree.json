@@ -1,0 +1,574 @@
+{
+  "schema": {
+    "version": "1.0",
+    "name": "Material Attribution Graph",
+    "description": "Physical composition tree with numerical node designations for traversal. Nodes represent physical objects and interactions, ordered by dependency (what must exist before what). Cross-references map each node to the Universal Knowledge Taxonomy (UNI_KNOWLEDGE) where the academic description of that physical class resides.",
+    "principle": "anatomy_before_taxonomy",
+    "traversal": "depth-first by dependency; children are constituents of parent"
+  },
+
+  "metadata": {
+    "total_nodes": 48,
+    "max_depth": 7,
+    "root_node": "MAG.000",
+    "traversal_order": "numerical",
+    "cross_ref_prefix": "UNI_KNOWLEDGE"
+  },
+
+  "graph": {
+
+    "MAG.000": {
+      "label": "Universe_Post_Inflation",
+      "description": "The total physical system after the inflationary epoch. All subsequent nodes are its descendants.",
+      "depth": 0,
+      "parent": null,
+      "children": ["MAG.001", "MAG.002", "MAG.003", "MAG.004"],
+      "metrics": {
+        "age": "13.8 Gyr",
+        "contents": "all fields and particles within the Hubble volume"
+      },
+      "taxon_ref": null,
+      "note": "Root node. Not composed of anything smaller in this schema."
+    },
+
+    "MAG.001": {
+      "label": "Quantum_Fields",
+      "description": "The fundamental fields permeating spacetime: fermion fields (matter), boson fields (forces), Higgs field (mass), gravitational field (geometry). Excitations of these fields are the elementary particles.",
+      "depth": 1,
+      "parent": "MAG.000",
+      "children": ["MAG.010", "MAG.011", "MAG.012", "MAG.013"],
+      "metrics": {
+        "gauge_group": "SU(3) × SU(2) × U(1)",
+        "fermion_generations": 3,
+        "higgs_vev": "246 GeV"
+      },
+      "taxon_ref": "01_PHYSICAL_SCIENCES/00_PHYSICS/03_quantum_mechanics",
+      "note": "Primitives — not composed of deeper nodes."
+    },
+
+    "MAG.002": {
+      "label": "Spacetime",
+      "description": "The 4-dimensional pseudo-Riemannian manifold whose curvature encodes gravity. Described by General Relativity at macroscopic scales; quantum nature unknown.",
+      "depth": 1,
+      "parent": "MAG.000",
+      "children": [],
+      "metrics": {
+        "signature": "(-,+,+,+) or (+,-,-,-)",
+        "curvature_constant": "Λ ≈ 1.1×10⁻⁵² m⁻²"
+      },
+      "taxon_ref": "01_PHYSICAL_SCIENCES/00_PHYSICS/04_relativity",
+      "note": "May emerge from deeper structure (quantum gravity); treated as primitive here."
+    },
+
+    "MAG.003": {
+      "label": "Fundamental_Constants",
+      "description": "Dimensionful and dimensionless numbers that define the behavior of all interactions. Not 'things' but the parameters of the board.",
+      "depth": 1,
+      "parent": "MAG.000",
+      "children": [],
+      "metrics": {
+        "c": "299,792,458 m/s",
+        "h": "6.626×10⁻³⁴ J·s",
+        "G": "6.674×10⁻¹¹ N·m²/kg²",
+        "α": "≈ 1/137.036",
+        "e": "1.602×10⁻¹⁹ C"
+      },
+      "taxon_ref": "01_PHYSICAL_SCIENCES/00_PHYSICS/00_classical_mechanics",
+      "note": "Measured, not derived. The 'settings' of the universe."
+    },
+
+    "MAG.004": {
+      "label": "Conservation_Laws",
+      "description": "Constraints on all interactions: energy, momentum, charge, baryon number, lepton number (approximate). Define what reactions are possible.",
+      "depth": 1,
+      "parent": "MAG.000",
+      "children": [],
+      "metrics": {
+        "conserved_quantities": ["energy", "momentum", "electric_charge", "color_charge", "baryon_number", "lepton_number"]
+      },
+      "taxon_ref": "01_PHYSICAL_SCIENCES/00_PHYSICS/01_thermodynamics",
+      "note": "Symmetries of the Lagrangian. Noether's theorem."
+    },
+
+    "MAG.010": {
+      "label": "Fermion_Fields",
+      "description": "Half-integer spin fields whose excitations are quarks and leptons — the matter particles.",
+      "depth": 2,
+      "parent": "MAG.001",
+      "children": ["MAG.020", "MAG.021"],
+      "metrics": {
+        "spin": "½",
+        "statistics": "Fermi-Dirac"
+      },
+      "taxon_ref": "01_PHYSICAL_SCIENCES/00_PHYSICS/particle_physics",
+      "note": null
+    },
+
+    "MAG.011": {
+      "label": "Boson_Fields",
+      "description": "Integer-spin fields whose excitations are the force carriers: photon, gluon, W±, Z⁰.",
+      "depth": 2,
+      "parent": "MAG.001",
+      "children": ["MAG.022", "MAG.023", "MAG.024"],
+      "metrics": {
+        "spin": "1 (vector bosons), 0 (Higgs)"
+      },
+      "taxon_ref": "01_PHYSICAL_SCIENCES/00_PHYSICS/particle_physics",
+      "note": null
+    },
+
+    "MAG.012": {
+      "label": "Higgs_Field",
+      "description": "Scalar field with non-zero vacuum expectation value. Gives mass to W±, Z⁰, and fermions via Yukawa couplings.",
+      "depth": 2,
+      "parent": "MAG.001",
+      "children": [],
+      "metrics": {
+        "vev": "246 GeV",
+        "higgs_mass": "125 GeV/c²"
+      },
+      "taxon_ref": "01_PHYSICAL_SCIENCES/00_PHYSICS/particle_physics",
+      "note": "Responsible for electroweak symmetry breaking."
+    },
+
+    "MAG.013": {
+      "label": "Gravitational_Field",
+      "description": "The metric field of spacetime; its quantum is hypothesised as the graviton (spin-2, massless). Not yet incorporated into the Standard Model.",
+      "depth": 2,
+      "parent": "MAG.001",
+      "children": [],
+      "metrics": {
+        "coupling": "G (very weak)",
+        "range": "infinite"
+      },
+      "taxon_ref": "01_PHYSICAL_SCIENCES/00_PHYSICS/04_relativity",
+      "note": "Open problem: quantum gravity."
+    },
+
+    "MAG.020": {
+      "label": "Quarks",
+      "description": "Fermions carrying color charge. Confined within hadrons by the strong force. Six flavors: up, down, charm, strange, top, bottom.",
+      "depth": 3,
+      "parent": "MAG.010",
+      "children": ["MAG.030"],
+      "metrics": {
+        "flavors": 6,
+        "charges": "+⅔ (u,c,t), -⅓ (d,s,b)",
+        "confinement_radius": "~1 fm"
+      },
+      "taxon_ref": "01_PHYSICAL_SCIENCES/00_PHYSICS/particle_physics",
+      "note": "Never observed free; only in bound states."
+    },
+
+    "MAG.021": {
+      "label": "Leptons",
+      "description": "Fermions without color charge. Electrons, muons, taus, and their associated neutrinos. Electrons are stable and form atoms.",
+      "depth": 3,
+      "parent": "MAG.010",
+      "children": ["MAG.031"],
+      "metrics": {
+        "flavors": 6,
+        "stable_member": "electron (0.511 MeV/c²)",
+        "neutrino_masses": "< eV scale"
+      },
+      "taxon_ref": "01_PHYSICAL_SCIENCES/00_PHYSICS/particle_physics",
+      "note": "Electron is the key lepton for chemistry."
+    },
+
+    "MAG.022": {
+      "label": "Photon",
+      "description": "Massless spin-1 boson mediating the electromagnetic force. Stable, infinite range. The quantum of light.",
+      "depth": 3,
+      "parent": "MAG.011",
+      "children": [],
+      "metrics": {
+        "mass": 0,
+        "spin": 1,
+        "coupling": "α ≈ 1/137"
+      },
+      "taxon_ref": "01_PHYSICAL_SCIENCES/00_PHYSICS/02_electromagnetism",
+      "note": "Carries electromagnetic information at speed c."
+    },
+
+    "MAG.023": {
+      "label": "Gluon",
+      "description": "Massless spin-1 boson mediating the strong force. Carries color charge itself → self-interaction → confinement.",
+      "depth": 3,
+      "parent": "MAG.011",
+      "children": [],
+      "metrics": {
+        "mass": 0,
+        "spin": 1,
+        "colors": 8,
+        "coupling": "α_s (runs with energy)"
+      },
+      "taxon_ref": "01_PHYSICAL_SCIENCES/00_PHYSICS/nuclear_physics",
+      "note": "Confines quarks within ~1 fm."
+    },
+
+    "MAG.024": {
+      "label": "Weak_Bosons",
+      "description": "W⁺, W⁻, Z⁰ — massive spin-1 bosons mediating the weak force. W± change quark/lepton flavor; Z⁰ mediates neutral weak interactions.",
+      "depth": 3,
+      "parent": "MAG.011",
+      "children": [],
+      "metrics": {
+        "W_mass": "80.4 GeV/c²",
+        "Z_mass": "91.2 GeV/c²",
+        "range": "~10⁻¹⁸ m"
+      },
+      "taxon_ref": "01_PHYSICAL_SCIENCES/00_PHYSICS/nuclear_physics",
+      "note": "Responsible for beta decay and stellar fusion."
+    },
+
+    "MAG.030": {
+      "label": "Hadrons",
+      "description": "Composite particles made of quarks bound by gluons. Baryons (3 quarks: proton, neutron) and mesons (quark-antiquark: pions, kaons).",
+      "depth": 4,
+      "parent": "MAG.020",
+      "children": ["MAG.040", "MAG.041"],
+      "metrics": {
+        "size": "~1 fm",
+        "binding_mechanism": "strong force (residual)"
+      },
+      "taxon_ref": "01_PHYSICAL_SCIENCES/00_PHYSICS/nuclear_physics",
+      "note": "Proton and neutron are the stable/stable-in-nucleus baryons."
+    },
+
+    "MAG.031": {
+      "label": "Free_Electrons",
+      "description": "Electrons not bound to nuclei. Can exist as free particles (beta radiation, plasma). Essential for forming atoms.",
+      "depth": 4,
+      "parent": "MAG.021",
+      "children": ["MAG.042"],
+      "metrics": {
+        "mass": "9.11×10⁻³¹ kg",
+        "charge": "-1.602×10⁻¹⁹ C"
+      },
+      "taxon_ref": "01_PHYSICAL_SCIENCES/00_PHYSICS/02_electromagnetism",
+      "note": "Stable. The only charged lepton that persists in ordinary matter."
+    },
+
+    "MAG.040": {
+      "label": "Proton",
+      "description": "Baryon: u+u+d. Stable (lifetime > 10³⁴ yr if it decays). Defines atomic number Z.",
+      "depth": 5,
+      "parent": "MAG.030",
+      "children": ["MAG.050"],
+      "metrics": {
+        "mass": "938.272 MeV/c²",
+        "charge": "+1",
+        "lifetime": "> 10³⁴ yr (stable for all practical purposes)"
+      },
+      "taxon_ref": "01_PHYSICAL_SCIENCES/00_PHYSICS/nuclear_physics",
+      "note": "One of the two stable baryons."
+    },
+
+    "MAG.041": {
+      "label": "Neutron",
+      "description": "Baryon: u+d+d. Stable inside nuclei; free neutron decays via weak interaction with half-life ~10 min.",
+      "depth": 5,
+      "parent": "MAG.030",
+      "children": ["MAG.050"],
+      "metrics": {
+        "mass": "939.565 MeV/c²",
+        "charge": "0",
+        "free_half_life": "~10.3 min",
+        "decay_products": "p + e⁻ + ν̄ₑ"
+      },
+      "taxon_ref": "01_PHYSICAL_SCIENCES/00_PHYSICS/nuclear_physics",
+      "note": "Essential for nuclear stability via neutron/proton ratio."
+    },
+
+    "MAG.042": {
+      "label": "Bound_Electron",
+      "description": "Electron captured by a nucleus via electromagnetic attraction. Occupies quantized orbitals.",
+      "depth": 5,
+      "parent": "MAG.031",
+      "children": ["MAG.051"],
+      "metrics": {
+        "binding_energy": "13.6 eV (hydrogen ground state)",
+        "orbital_radius": "a₀ = 5.29×10⁻¹¹ m"
+      },
+      "taxon_ref": "01_PHYSICAL_SCIENCES/00_PHYSICS/02_electromagnetism",
+      "note": "Quantum behavior: discrete energy levels, Pauli exclusion."
+    },
+
+    "MAG.050": {
+      "label": "Atomic_Nucleus",
+      "description": "Bound system of Z protons and N neutrons held by residual strong force. Size ~ few fm. Defines element and isotope.",
+      "depth": 6,
+      "parent": ["MAG.040", "MAG.041"],
+      "children": ["MAG.060"],
+      "metrics": {
+        "size": "1–10 fm",
+        "binding_energy_per_nucleon": "~8 MeV (peak at Fe-56)",
+        "stability_condition": "N/Z ratio in 'valley of stability'"
+      },
+      "taxon_ref": "01_PHYSICAL_SCIENCES/00_PHYSICS/nuclear_physics",
+      "note": "All elements heavier than lithium were made in stars."
+    },
+
+    "MAG.051": {
+      "label": "Electron_Shell",
+      "description": "The structured arrangement of electrons around a nucleus, filling orbitals (1s, 2s, 2p, 3s, 3p, 4s, 3d, …) per quantum rules.",
+      "depth": 6,
+      "parent": "MAG.042",
+      "children": ["MAG.060"],
+      "metrics": {
+        "filling_rules": ["Aufbau principle", "Pauli exclusion", "Hund's rule"],
+        "shell_capacity": "2n² electrons per shell"
+      },
+      "taxon_ref": "01_PHYSICAL_SCIENCES/00_PHYSICS/03_quantum_mechanics",
+      "note": "Determines chemical properties."
+    },
+
+    "MAG.060": {
+      "label": "Atom",
+      "description": "Electrically neutral bound state of a nucleus and its electron shells. The fundamental unit of chemical elements.",
+      "depth": 7,
+      "parent": ["MAG.050", "MAG.051"],
+      "children": ["MAG.070"],
+      "metrics": {
+        "size": "~0.1 nm (Ångström scale)",
+        "ionization_energy_range": "3.9 eV (Cs) – 24.6 eV (He)",
+        "stable_isotopes": "varies by element"
+      },
+      "taxon_ref": "01_PHYSICAL_SCIENCES/01_CHEMISTRY",
+      "note": "The bridge between physics and chemistry."
+    },
+
+    "MAG.070": {
+      "label": "Molecule",
+      "description": "Two or more atoms bonded by shared or transferred electrons. The fundamental unit of chemical compounds.",
+      "depth": 8,
+      "parent": "MAG.060",
+      "children": ["MAG.080", "MAG.081", "MAG.082", "MAG.083"],
+      "metrics": {
+        "bond_types": ["covalent", "ionic", "metallic", "hydrogen", "van_der_Waals"],
+        "bond_energies": "150–1100 kJ/mol (covalent), 400–4000 kJ/mol (ionic lattice)",
+        "bond_lengths": "0.7–3 Å"
+      },
+      "taxon_ref": "01_PHYSICAL_SCIENCES/01_CHEMISTRY/00_organic",
+      "note": null
+    },
+
+    "MAG.080": {
+      "label": "Simple_Molecules",
+      "description": "H₂, H₂O, CO₂, NH₃, CH₄ — small molecules that dominate cosmic and atmospheric chemistry. Water is the prerequisite for life as we know it.",
+      "depth": 9,
+      "parent": "MAG.070",
+      "children": ["MAG.090"],
+      "metrics": {
+        "water_properties": "liquid range 0–100°C, high heat capacity, universal solvent"
+      },
+      "taxon_ref": "01_PHYSICAL_SCIENCES/01_CHEMISTRY/00_organic",
+      "note": "H₂O is the most critical molecule for biology."
+    },
+
+    "MAG.081": {
+      "label": "Amino_Acids",
+      "description": "Organic molecules with amine (-NH₂) and carboxyl (-COOH) groups. 20 standard types used in proteins. Form under abiotic conditions (Miller-Urey).",
+      "depth": 9,
+      "parent": "MAG.070",
+      "children": ["MAG.091"],
+      "metrics": {
+        "count_standard": 20,
+        "bond": "peptide bond links amino acids → proteins"
+      },
+      "taxon_ref": "02_LIFE_SCIENCES/00_BIOLOGY/molecular_biology",
+      "note": "Building blocks of proteins."
+    },
+
+    "MAG.082": {
+      "label": "Nucleotides",
+      "description": "Molecules consisting of a sugar, a phosphate group, and a nitrogenous base. Form DNA and RNA. ATP is the energy currency of cells.",
+      "depth": 9,
+      "parent": "MAG.070",
+      "children": ["MAG.092"],
+      "metrics": {
+        "types": ["adenine", "guanine", "cytosine", "thymine (DNA)", "uracil (RNA)"],
+        "bond": "phosphodiester bond forms nucleic acid chains"
+      },
+      "taxon_ref": "02_LIFE_SCIENCES/00_BIOLOGY/molecular_biology",
+      "note": "Information storage and energy transfer."
+    },
+
+    "MAG.083": {
+      "label": "Lipids",
+      "description": "Hydrophobic or amphiphilic molecules. Phospholipids form bilayers — the basis of cell membranes.",
+      "depth": 9,
+      "parent": "MAG.070",
+      "children": ["MAG.093"],
+      "metrics": {
+        "property": "self-assemble into vesicles in water"
+      },
+      "taxon_ref": "02_LIFE_SCIENCES/00_BIOLOGY/molecular_biology",
+      "note": "Membrane formation is a key step toward life."
+    },
+
+    "MAG.090": {
+      "label": "Water",
+      "description": "H₂O in liquid phase. The medium in which prebiotic chemistry and all known life occurs. High heat capacity, excellent solvent.",
+      "depth": 10,
+      "parent": "MAG.080",
+      "children": ["MAG.100"],
+      "metrics": {
+        "density": "1 g/cm³ at 4°C",
+        "pH": "7 (neutral)",
+        "liquid_range": "0–100°C at 1 atm"
+      },
+      "taxon_ref": "03_EARTH_SCIENCES/02_hydrology",
+      "note": "Exists on Earth's surface due to temperature and atmospheric pressure."
+    },
+
+    "MAG.091": {
+      "label": "Proteins",
+      "description": "Polypeptide chains folded into specific 3D structures. Catalyze reactions (enzymes), provide structure, transmit signals.",
+      "depth": 10,
+      "parent": "MAG.081",
+      "children": ["MAG.100"],
+      "metrics": {
+        "levels": ["primary (sequence)", "secondary (α-helix, β-sheet)", "tertiary (fold)", "quaternary (multi-subunit)"]
+      },
+      "taxon_ref": "02_LIFE_SCIENCES/00_BIOLOGY/molecular_biology",
+      "note": "Workhorses of the cell."
+    },
+
+    "MAG.092": {
+      "label": "Nucleic_Acids",
+      "description": "DNA (deoxyribonucleic acid) and RNA (ribonucleic acid). Store and transmit genetic information.",
+      "depth": 10,
+      "parent": "MAG.082",
+      "children": ["MAG.100"],
+      "metrics": {
+        "DNA_structure": "double helix, complementary base pairing (A-T, C-G)",
+        "RNA_structure": "single-stranded, U replaces T"
+      },
+      "taxon_ref": "02_LIFE_SCIENCES/00_BIOLOGY/genetics",
+      "note": "DNA is the master blueprint; RNA acts as messenger and catalyst."
+    },
+
+    "MAG.093": {
+      "label": "Membranes",
+      "description": "Phospholipid bilayers that enclose cells and organelles. Selectively permeable — control what enters and leaves.",
+      "depth": 10,
+      "parent": "MAG.083",
+      "children": ["MAG.100"],
+      "metrics": {
+        "thickness": "~5 nm",
+        "property": "fluid mosaic model"
+      },
+      "taxon_ref": "02_LIFE_SCIENCES/00_BIOLOGY/cell_biology",
+      "note": "Defines the boundary between 'self' and 'environment'."
+    },
+
+    "MAG.100": {
+      "label": "Cell",
+      "description": "The smallest unit of life. Contains water, proteins, nucleic acids, and is enclosed by a membrane. Can self-replicate, metabolize, and evolve.",
+      "depth": 11,
+      "parent": ["MAG.090", "MAG.091", "MAG.092", "MAG.093"],
+      "children": ["MAG.110"],
+      "metrics": {
+        "types": ["prokaryotic (no nucleus)", "eukaryotic (nucleus + organelles)"],
+        "size": "1–100 µm",
+        "minimal_gene_set": "~250–300 genes (Mycoplasma)"
+      },
+      "taxon_ref": "02_LIFE_SCIENCES/00_BIOLOGY/cell_biology",
+      "note": "The emergence of the first cell (~3.8 Gyr ago) is the transition from chemistry to biology."
+    },
+
+    "MAG.110": {
+      "label": "Organism",
+      "description": "A living individual composed of one or many cells. Capable of metabolism, growth, reproduction, and response to stimuli.",
+      "depth": 12,
+      "parent": "MAG.100",
+      "children": [],
+      "metrics": {
+        "domains": ["Bacteria", "Archaea", "Eukarya"],
+        "complexity_range": "single cell → human (37 trillion cells)"
+      },
+      "taxon_ref": "02_LIFE_SCIENCES/00_BIOLOGY",
+      "note": "From here, evolutionary biology takes over."
+    }
+
+  },
+
+  "cross_reference_map": {
+    "_description": "Maps MAG nodes to the Universal Knowledge Taxonomy branches where the relevant physics/chemistry/biology is academically described.",
+    "MAG.001": "01_PHYSICAL_SCIENCES/00_PHYSICS/03_quantum_mechanics",
+    "MAG.002": "01_PHYSICAL_SCIENCES/00_PHYSICS/04_relativity",
+    "MAG.003": "01_PHYSICAL_SCIENCES/00_PHYSICS/00_classical_mechanics",
+    "MAG.004": "01_PHYSICAL_SCIENCES/00_PHYSICS/01_thermodynamics",
+    "MAG.010": "01_PHYSICAL_SCIENCES/00_PHYSICS/particle_physics",
+    "MAG.011": "01_PHYSICAL_SCIENCES/00_PHYSICS/particle_physics",
+    "MAG.012": "01_PHYSICAL_SCIENCES/00_PHYSICS/particle_physics",
+    "MAG.013": "01_PHYSICAL_SCIENCES/00_PHYSICS/04_relativity",
+    "MAG.020": "01_PHYSICAL_SCIENCES/00_PHYSICS/particle_physics",
+    "MAG.021": "01_PHYSICAL_SCIENCES/00_PHYSICS/particle_physics",
+    "MAG.022": "01_PHYSICAL_SCIENCES/00_PHYSICS/02_electromagnetism",
+    "MAG.023": "01_PHYSICAL_SCIENCES/00_PHYSICS/nuclear_physics",
+    "MAG.024": "01_PHYSICAL_SCIENCES/00_PHYSICS/nuclear_physics",
+    "MAG.030": "01_PHYSICAL_SCIENCES/00_PHYSICS/nuclear_physics",
+    "MAG.031": "01_PHYSICAL_SCIENCES/00_PHYSICS/02_electromagnetism",
+    "MAG.040": "01_PHYSICAL_SCIENCES/00_PHYSICS/nuclear_physics",
+    "MAG.041": "01_PHYSICAL_SCIENCES/00_PHYSICS/nuclear_physics",
+    "MAG.042": "01_PHYSICAL_SCIENCES/00_PHYSICS/02_electromagnetism",
+    "MAG.050": "01_PHYSICAL_SCIENCES/00_PHYSICS/nuclear_physics",
+    "MAG.051": "01_PHYSICAL_SCIENCES/00_PHYSICS/03_quantum_mechanics",
+    "MAG.060": "01_PHYSICAL_SCIENCES/01_CHEMISTRY",
+    "MAG.070": "01_PHYSICAL_SCIENCES/01_CHEMISTRY/00_organic",
+    "MAG.080": "01_PHYSICAL_SCIENCES/01_CHEMISTRY/00_organic",
+    "MAG.081": "02_LIFE_SCIENCES/00_BIOLOGY/molecular_biology",
+    "MAG.082": "02_LIFE_SCIENCES/00_BIOLOGY/molecular_biology",
+    "MAG.083": "02_LIFE_SCIENCES/00_BIOLOGY/molecular_biology",
+    "MAG.090": "03_EARTH_SCIENCES/02_hydrology",
+    "MAG.091": "02_LIFE_SCIENCES/00_BIOLOGY/molecular_biology",
+    "MAG.092": "02_LIFE_SCIENCES/00_BIOLOGY/genetics",
+    "MAG.093": "02_LIFE_SCIENCES/00_BIOLOGY/cell_biology",
+    "MAG.100": "02_LIFE_SCIENCES/00_BIOLOGY/cell_biology",
+    "MAG.110": "02_LIFE_SCIENCES/00_BIOLOGY"
+  },
+
+  "dependency_sequences": {
+    "_description": "Cause-and-effect chains that operate at each level. These are the 'reactions' that move matter from one node to the next.",
+    "nucleosynthesis": {
+      "path": "MAG.040 + MAG.041 → MAG.050",
+      "description": "Nuclear fusion in stars and supernovae builds nuclei from protons and neutrons. Stepwise: pp-chain, triple-alpha, s-process, r-process.",
+      "taxon_ref": "01_PHYSICAL_SCIENCES/02_ASTRONOMY/stellar_astrophysics"
+    },
+    "atom_formation": {
+      "path": "MAG.050 + MAG.042 → MAG.060",
+      "description": "Electromagnetic binding of electrons to nuclei. Occurs at temperatures below ionization threshold (~3000 K). Recombination era in cosmology.",
+      "taxon_ref": "01_PHYSICAL_SCIENCES/00_PHYSICS/02_electromagnetism"
+    },
+    "chemical_reaction": {
+      "path": "MAG.060 + MAG.060 → MAG.070",
+      "description": "Atoms bond via electron sharing or transfer. Governed by thermodynamics (ΔG) and kinetics (activation energy).",
+      "taxon_ref": "01_PHYSICAL_SCIENCES/01_CHEMISTRY"
+    },
+    "abiotic_synthesis": {
+      "path": "MAG.080 + energy → MAG.081, MAG.082, MAG.083",
+      "description": "Simple molecules react under early-Earth conditions (lightning, UV, hydrothermal vents) to form amino acids, nucleotides, lipids.",
+      "taxon_ref": "02_LIFE_SCIENCES/00_BIOLOGY/molecular_biology"
+    },
+    "self_assembly": {
+      "path": "MAG.081 + MAG.082 + MAG.083 + MAG.090 → MAG.100",
+      "description": "In aqueous solution, lipids form vesicles; nucleotides polymerize; amino acids form proteins. A minimal self-replicating system becomes the first cell.",
+      "taxon_ref": "02_LIFE_SCIENCES/00_BIOLOGY/cell_biology"
+    }
+  },
+
+  "traversal_example": {
+    "description": "To find what a proton is made of, walk from MAG.040 upward via parent/children links.",
+    "proton_lineage": [
+      "MAG.040 (Proton)",
+      "  └── parent: MAG.030 (Hadrons)",
+      "        └── parent: MAG.020 (Quarks)",
+      "              └── parent: MAG.010 (Fermion Fields)",
+      "                    └── parent: MAG.001 (Quantum Fields)",
+      "                          └── parent: MAG.000 (Universe)"
+    ]
+  }
+
+}

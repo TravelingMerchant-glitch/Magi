@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+title: "Magi: HUM-GPT × 6W1H — Hippocampal Unified Memory Transformer"
+message: "If you use this software, please cite it as below."
+type: software
+version: 0.1.0
+date-released: 2026-06-14
+url: "https://github.com/example/magi"
+repository-code: "https://github.com/example/magi"
+abstract: >
+  A biologically-inspired, interrogative-grounded Transformer architecture
+  pairing a fast hippocampal episodic indexer with a slow cortical generative
+  model, organized around the 6W1H (What, Where, When, Why, Who, How, Which)
+  interrogative framework. Features 8 brain-compartment MoE, G/Y/R trust gating,
+  frozen taxonomy cross-attention, developmental curriculum, and sleep/wake
+  replay consolidation.
+keywords:
+  - transformer
+  - hippocampal-memory
+  - compositional-binding
+  - generative-replay
+  - schema-consolidation
+  - curriculum-learning
+  - 6w1h
+  - cognitive-architecture
+  - mixture-of-experts
+authors:
+  - given-names: Magi
+    name-particle: Team
+license: MIT

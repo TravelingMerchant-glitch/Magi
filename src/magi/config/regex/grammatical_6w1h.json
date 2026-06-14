@@ -1,0 +1,267 @@
+{
+  "domain": "grammatical",
+  "version": "1.0",
+  "description": "Grammatical domain: answers about syntax, morphology, function words, and sentence structure. Maps to 6W1H interrogatives What, How, Where, When, with secondary support from Which and Why.",
+  "hexagon_position": ["what", "how", "where", "when"],
+  "primary_interrogatives": [
+    {
+      "interrogative": "what",
+      "arity": 0,
+      "dimension": "0D",
+      "enumeration_parameters": ["list", "classification"],
+      "subdomains": ["morpheme", "word_class", "phrase_type", "clause_type"],
+      "step_lengths": {
+        "short": {
+          "items": "2-3",
+          "example_question": "What parts of speech?",
+          "example_answer": "Noun, verb, adjective."
+        },
+        "medium": {
+          "items": "4-6",
+          "example_question": "What tenses in English?",
+          "example_answer": "Present, past, future, present perfect, past perfect, future perfect."
+        },
+        "long": {
+          "items": "7+",
+          "example_question": "What all grammatical cases?",
+          "example_answer": "Nominative, accusative, genitive, dative, ablative, locative, vocative, instrumental."
+        }
+      }
+    },
+    {
+      "interrogative": "how",
+      "arity": 1,
+      "dimension": "1D",
+      "enumeration_parameters": ["sequence", "list"],
+      "subdomains": ["conjugation", "derivation", "word_order"],
+      "step_lengths": {
+        "short": {
+          "items": "2-3",
+          "example_question": "How to conjugate 'to be'?",
+          "example_answer": "Am, are, is."
+        },
+        "medium": {
+          "items": "4-6",
+          "example_question": "How to form past tense?",
+          "example_answer": "Add -ed, change vowel, no change, add -t, ablaut, suppletion."
+        },
+        "long": {
+          "items": "7+",
+          "example_question": "How to order adjectives?",
+          "example_answer": "Opinion, size, age, shape, color, origin, material, purpose → noun."
+        }
+      }
+    },
+    {
+      "interrogative": "where",
+      "arity": 1,
+      "dimension": "1D",
+      "enumeration_parameters": ["spatial", "sequence"],
+      "subdomains": ["syntactic_position", "affix_position", "clause_position"],
+      "step_lengths": {
+        "short": {
+          "items": "2-3",
+          "example_question": "Where does the subject go?",
+          "example_answer": "Before verb in English."
+        },
+        "medium": {
+          "items": "4-6",
+          "example_question": "Where can an adverb appear?",
+          "example_answer": "Initial, pre-verbal, post-verbal, final, between auxiliary and main verb."
+        },
+        "long": {
+          "items": "7+",
+          "example_question": "Where do affixes attach?",
+          "example_answer": "Prefix, suffix, infix, circumfix, interfix, suprafix, disfix."
+        }
+      }
+    },
+    {
+      "interrogative": "when",
+      "arity": 1,
+      "dimension": "1D",
+      "enumeration_parameters": ["sequence"],
+      "subdomains": ["tense_timing", "aspect_stage", "mood_condition"],
+      "step_lengths": {
+        "short": {
+          "items": "2-3",
+          "example_question": "When does inversion occur?",
+          "example_answer": "Questions, negatives, conditionals."
+        },
+        "medium": {
+          "items": "4-6",
+          "example_question": "When to use subjunctive?",
+          "example_answer": "Wishes, demands, suggestions, hypotheticals, after 'that' in formal English."
+        },
+        "long": {
+          "items": "7+",
+          "example_question": "When does agreement apply?",
+          "example_answer": "Subject-verb number, pronoun-antecedent gender, adjective-noun case, determiner-noun countability, tense sequence, mood consistency."
+        }
+      }
+    }
+  ],
+  "secondary_interrogatives": [
+    {
+      "interrogative": "which",
+      "arity": "n",
+      "dimension": "nD",
+      "role": "paradigm_selection",
+      "enumeration_parameter": "classification",
+      "example": "Which conjugation? 1st, 2nd, 3rd, 4th, mixed."
+    },
+    {
+      "interrogative": "why",
+      "arity": "n",
+      "dimension": "nD",
+      "role": "grammatical_exception",
+      "enumeration_parameter": "cause_effect",
+      "example": "Why irregular? Historical vowel shift, borrowing, analogy, suppletion."
+    }
+  ],
+  "grammatical_sequence_types": [
+    {
+      "type": "morphological",
+      "description": "Inflection, derivation, word formation",
+      "enumeration_parameter": "sequence",
+      "step_lengths": {
+        "short": {
+          "steps": 1,
+          "interrogative_chain": ["what"],
+          "example": "What tense? Past, present, future."
+        },
+        "medium": {
+          "steps": 2,
+          "interrogative_chain": ["what", "how"],
+          "example": "What verb? How conjugated? Walk → walked, walking, walks."
+        },
+        "long": {
+          "steps": 3,
+          "interrogative_chain": ["which", "what", "how"],
+          "example": "Which paradigm? What person? How marked? 1st, 2nd, 3rd singular and plural with affixes."
+        }
+      }
+    },
+    {
+      "type": "syntactic",
+      "description": "Word order, phrase structure, clause hierarchy",
+      "enumeration_parameter": "spatial",
+      "step_lengths": {
+        "short": {
+          "steps": 1,
+          "interrogative_chain": ["where"],
+          "example": "Where does adverb go? Before the verb."
+        },
+        "medium": {
+          "steps": 2,
+          "interrogative_chain": ["what", "where"],
+          "example": "What clause type? Where auxiliary? Inversion in questions."
+        },
+        "long": {
+          "steps": 3,
+          "interrogative_chain": ["when", "what", "where"],
+          "example": "When subordinate? What conjunction? Where placed? After main clause with 'because'."
+        }
+      }
+    },
+    {
+      "type": "functional",
+      "description": "Determiners, auxiliaries, prepositions, conjunctions",
+      "enumeration_parameter": "list",
+      "step_lengths": {
+        "short": {
+          "steps": 1,
+          "interrogative_chain": ["which"],
+          "example": "Which determiner? This, that, these, those."
+        },
+        "medium": {
+          "steps": 2,
+          "interrogative_chain": ["what", "which"],
+          "example": "What function? Which word? Possessive 's, plural -s, 3rd person -s."
+        },
+        "long": {
+          "steps": 3,
+          "interrogative_chain": ["how", "where", "what"],
+          "example": "How negation formed? Where placed? What auxiliary? Do-support: do not/don't before main verb."
+        }
+      }
+    },
+    {
+      "type": "paradigmatic",
+      "description": "Complete set of grammatical forms",
+      "enumeration_parameter": "classification",
+      "step_lengths": {
+        "short": {
+          "steps": 2,
+          "interrogative_chain": ["which", "what"],
+          "example": "Which case? What ending? Nominative: -a, accusative: -am."
+        },
+        "medium": {
+          "steps": 3,
+          "interrogative_chain": ["what", "which", "how"],
+          "example": "What language? Which declension? How many forms? Latin 1st declension: 6 cases × 2 numbers."
+        },
+        "long": {
+          "steps": 4,
+          "interrogative_chain": ["where", "what", "which", "how"],
+          "example": "Where used? What register? Which paradigm? How many exceptions? Full Old English strong verb table: 4 principal parts, 7 classes."
+        }
+      }
+    }
+  ],
+  "dimensional_expansion_within_grammatical": {
+    "0D_grammatical": [
+      "individual morpheme (-s, -ed, un-, re-)",
+      "single word class label (noun, verb)",
+      "atomic feature (plural, past, feminine)"
+    ],
+    "1D_grammatical": [
+      "linear affix order (un-kind-ly)",
+      "syntactic constituent order (SVO, SOV)",
+      "tense chain (past → present → future)"
+    ],
+    "nD_grammatical": [
+      "full paradigm table (6 cases × 2 numbers × 3 genders = 36 forms)",
+      "hierarchical clause structure (matrix clause → embedded clause → subordinate clause)",
+      "derivational network (happy → unhappy → unhappiness → unhappily)"
+    ],
+    "expansion_rule": "Short enumerations list atomic forms (0D). Medium enumerations show linear sequences (1D). Long enumerations describe full paradigmatic or hierarchical systems (nD)."
+  },
+  "enumeration_examples": [
+    {
+      "length": "short",
+      "interrogatives": ["what", "what", "what"],
+      "english": "What persons? First, second, third.",
+      "dimension": "0D"
+    },
+    {
+      "length": "medium",
+      "interrogatives": ["what", "how", "where"],
+      "english": "What verb? How conjugated? Where stress? Regular -ed, pronounced /t/, /d/, /ɪd/ depending on final sound.",
+      "dimension": "1D"
+    },
+    {
+      "length": "long",
+      "interrogatives": ["which", "what", "where", "when", "how", "why"],
+      "english": "Which language? What verb class? Where affix? When irregular? How marked? Why exception? Latin 3rd conjugation -iō verbs: present, imperfect, future, perfect, pluperfect, future perfect across active/passive.",
+      "dimension": "nD"
+    }
+  ],
+  "connects_to": [
+    {
+      "domain": "adjective",
+      "relation": "Grammatical rules govern adjective inflection (comparative -er, superlative -est), degree modification (very, quite, too), and adjective order (opinion→size→age→shape→color→origin→material→purpose)."
+    },
+    {
+      "domain": "ephemeral_semantic_temporal_narrative",
+      "relation": "Grammatical tense and aspect (past, progressive, perfect) encode temporal information for narrative. Mood and modality express epistemic states. Agreement tracks narrative participants."
+    }
+  ],
+  "citations": [
+    "Quirk, R., Greenbaum, S., Leech, G., & Svartvik, J. (1985). A Comprehensive Grammar of the English Language.",
+    "Huddleston, R., & Pullum, G. K. (2002). The Cambridge Grammar of the English Language.",
+    "Bybee, J. L. (1985). Morphology: A Study of the Relation between Meaning and Form.",
+    "Greenberg, J. H. (1963). Universals of Language – word order typologies.",
+    "Comrie, B. (1989). Language Universals and Linguistic Typology."
+  ]
+}

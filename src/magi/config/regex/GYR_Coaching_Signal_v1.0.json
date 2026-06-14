@@ -1,0 +1,53 @@
+{
+  "schema": "GYR_Coaching_Signal_v1.0",
+  "description": "A coaching signal emitted after each forward pass or generation step, used to grade the model's output, update patterns, and propagate feedback along the connectome.",
+  "signal_format": {
+    "signal_id": "string (UUID or timestamp)",
+    "target_token_idx": "int (index in generated sequence, -1 for whole utterance)",
+    "compartment_responsible": "string (name of the compartment that produced the graded output, e.g., 'Motor_Bus', 'Temporal_Lobe')",
+    "grade": "G | Y | R",
+    "attribution": "string | null (for Y, a machine-readable error code or human description)",
+    "exit_code": "int | null (0 = clean, 1 = generic error, specific codes for specific issues)",
+    "blame_propagation": [
+      {
+        "compartment": "string",
+        "weight": "float (0-1)",
+        "reason": "string"
+      }
+    ],
+    "ptsd_gap_id": "string | null (generated for R signals)",
+    "timestamp": "ISO-8601"
+  },
+  "grade_definitions": {
+    "G": {
+      "meaning": "Correct output, no changes needed.",
+      "action": "Reinforce patterns: increase occurrence count, boost confidence, optionally pollinate related compartments with a weak positive signal."
+    },
+    "Y": {
+      "meaning": "Output is acceptable but contains a correctable error. Attribution is provided.",
+      "action": "Use the attribution to update the specific pattern (e.g., fix a factual error, adjust grammar rule). The responsible compartment gets a pattern mutation with the corrected version. Blame may be propagated to upstream compartments that provided the faulty data."
+    },
+    "R": {
+      "meaning": "Output is incorrect and the cause is unknown (no attribution). This creates a PTSD gap.",
+      "action": "Log a PTSD gap entry with the current context. The responsible compartment enters a high-exploration mode (increased temperature/dropout) when similar contexts occur, until the gap is resolved via teacher feedback or self-discovered pattern. The gap ID is stored and monitored."
+    }
+  },
+  "attribution_examples_using_spaCy": {
+    "grammar_error": "Y:POS_MISMATCH:expected_NOUN_got_VERB",
+    "adjective_order": "Y:ADJ_ORDER:color_before_size",
+    "dependency_break": "Y:DEP:broken_subject_verb_agreement",
+    "ner_miss": "Y:NER:person_not_recognized",
+    "pattern_mismatch": "Y:PATTERN:wrong_date_retrieved",
+    "factual_error": "Y:FACT:incorrect_capital_city"
+  },
+  "propagation_rules": {
+    "description": "When a compartment receives a Y or R, the blame is propagated along the connectome graph (reverse direction of the forward pass). Each upstream compartment that contributed to the faulty representation gets a weighted portion of the signal. The weights are derived from the functional connectivity and the attention weights during the forward pass.",
+    "propagation_depth": 2,
+    "decay_factor": 0.7,
+    "example": "If Motor_Bus gets Y due to a grammar error, it checks which expert's token proposal was selected. That expert (e.g., Temporal_Lobe) receives a Y with attribution 'supplied grammatically incorrect token'. If Temporal_Lobe's error came from a retrieved pattern, the pattern store gets updated. If the pattern was loaded via Parietal's cross-attention, Parietal also gets a mild Y."
+  },
+  "coaching_signal_routing": {
+    "source": "External teacher or self-critic module (using spaCy rules + pattern consistency checks)",
+    "destination": "A central coaching bus that distributes signals to compartments based on the forward pass's contribution trace."
+  }
+}

@@ -1,0 +1,247 @@
+{
+  "_schema": "UNAS v1.0 – Universal Narrative Attribution Schema",
+  "_description": "Agnostic JSON for generating narrative language lessons from any concept token, using ULCT levels, 6W1H axes, and morphological hierarchy. Domain tokens are injected later via tokenization.",
+  "_version": "1.0.0",
+  "_last_updated": "2026-05-05",
+
+  "narrative_frame": {
+    "default_lesson_format": "markdown_with_yaml_frontmatter",
+    "story_pipeline": [
+      "context_sentence",
+      "axis_question",
+      "explanation_block",
+      "example_block",
+      "morphology_block",
+      "learning_objectives"
+    ],
+    "output_fields": {
+      "metadata": ["lesson_id", "title", "axis", "t_level", "domain_tokens", "focus_levels"],
+      "content": ["story_text", "axis_question", "examples", "morph_breakdown", "objectives"],
+      "assessment": ["criteria", "required_ngrams", "min_entities"]
+    }
+  },
+
+  "taxonomy": {
+    "ulct_levels": {
+      "L1_graphology": {
+        "pt_doc": "01_core_graphology",
+        "node_id": "04.04.01",
+        "description": "Punctuation, case, symbols, digital markers"
+      },
+      "L2_morphology": {
+        "pt_doc": "02_core_morphology",
+        "node_id": "04.04.02",
+        "description": "Affixes, roots, compounds, inflections"
+      },
+      "L3_lexical": {
+        "pt_doc": "03_core_lexical",
+        "node_id": "04.04.12",
+        "description": "Word classes, frequency bands, POS tagging"
+      },
+      "L4_syntax": {
+        "pt_doc": "04_core_syntax",
+        "node_id": "04.04.03",
+        "description": "Phrases, clauses, sentence types"
+      },
+      "L5_semantics": {
+        "pt_doc": "05_core_semantics",
+        "node_id": "04.04.04",
+        "description": "Propositions, truth conditions, event types"
+      },
+      "L6_pragmatics": {
+        "pt_doc": "06_core_pragmatics",
+        "node_id": "04.04.05",
+        "description": "Speech acts, intent, Gricean maxims"
+      },
+      "L7_discourse": {
+        "pt_doc": "07_core_discourse",
+        "node_id": "04.04.12",
+        "description": "Coherence, transitions, topic management"
+      }
+    },
+    "cognitive_extensions": {
+      "C1_integration": {"pt_doc": "11_cognitive_integration"},
+      "C2_attention": {"pt_doc": "12_cognitive_attention"},
+      "C3_noise_tolerance": {"pt_doc": "13_cognitive_noise_tolerance"},
+      "C4_abstraction_gradient": {"pt_doc": "14_cognitive_abstraction_gradient"}
+    },
+    "t_levels": ["T0", "T1", "T2", "T3", "M"],
+    "axes_6w1h": {
+      "WHAT": {
+        "focus": "definition, classification, identity",
+        "question_templates": [
+          "What is {concept} and how can it be defined?",
+          "What are the key characteristics of {concept}?"
+        ]
+      },
+      "HOW": {
+        "focus": "process, method, operation",
+        "question_templates": [
+          "How does {concept} work?",
+          "How is {concept} applied in practice?"
+        ]
+      },
+      "WHY": {
+        "focus": "purpose, causation, importance",
+        "question_templates": [
+          "Why is {concept} important?",
+          "Why does {concept} matter in this context?"
+        ]
+      },
+      "WHERE": {
+        "focus": "location, context, domain",
+        "question_templates": [
+          "Where does {concept} appear?",
+          "In what situations is {concept} relevant?"
+        ]
+      },
+      "WHEN": {
+        "focus": "time, sequence, frequency",
+        "question_templates": [
+          "When does {concept} occur?",
+          "When is {concept} most applicable?"
+        ]
+      },
+      "WHO": {
+        "focus": "agents, stakeholders, affected entities",
+        "question_templates": [
+          "Who or what is involved with {concept}?",
+          "Who is affected by {concept}?"
+        ]
+      },
+      "WHICH": {
+        "focus": "selection, preference, comparison",
+        "question_templates": [
+          "Which type of {concept} is most relevant?",
+          "Which variant of {concept} should be chosen?"
+        ]
+      }
+    }
+  },
+
+  "progression_logic": {
+    "axis_ordering": ["WHAT", "HOW", "WHY", "WHERE", "WHEN", "WHO", "WHICH"],
+    "coverage_weights": {
+      "WHAT": 2.0,
+      "HOW": 2.0,
+      "WHY": 1.5,
+      "WHERE": 1.0,
+      "WHEN": 0.8,
+      "WHO": 0.8,
+      "WHICH": 0.5
+    },
+    "level_prerequisites": {
+      "T0": [],
+      "T1": ["T0"],
+      "T2": ["T1"],
+      "T3": ["T2"],
+      "M": ["T3"]
+    },
+    "gap_evaluation": {
+      "method": "weighted_sum_of_axis_coverage",
+      "target_threshold": 0.7,
+      "fallback_axis": "WHAT",
+      "interleave_cognitive_layers": true,
+      "max_concurrent_axes": 3
+    }
+  },
+
+  "template_mappings": {
+    "description": "Pre‑built explanation structures for every (level, axis, t‑level) combination. Domain tokens are merged at generation time.",
+    "L1_graphology": {
+      "WHAT": {
+        "T0": { "explain": "Identify the basic symbols or punctuation of {concept}." },
+        "T1": { "explain": "Recognise and name the graphological features of {concept}." },
+        "T2": { "explain": "Explain how the written form of {concept} affects readability." },
+        "T3": { "explain": "Analyse the stylistic use of graphology in {concept}." },
+        "M":  { "explain": "Evaluate the strategic use of graphological features in {concept} across genres." }
+      }
+    },
+    "L2_morphology": {
+      "WHAT": {
+        "T0": { "explain": "Recognise that {concept} is made of smaller meaningful parts." },
+        "T1": { "explain": "Identify the root and any affixes of {concept}." },
+        "T2": { "explain": "Explain how the morphemes of {concept} combine to create meaning." },
+        "T3": { "explain": "Analyse the morphological derivation of {concept} and its inflectional variants." },
+        "M":  { "explain": "Critique the morphological complexity of {concept} in specialised domains." }
+      },
+      "HOW": {
+        "T0": { "explain": "Show how {concept} can be split into pieces." },
+        "T1": { "explain": "Demonstrate the affixation process in {concept}." },
+        "T2": { "explain": "Construct related words by adding or removing morphemes to {concept}." },
+        "T3": { "explain": "Illustrate the morphological rules that govern {concept} and its family." },
+        "M":  { "explain": "Model the productive morphological patterns of {concept} in technical language." }
+      }
+    }
+  },
+
+  "morphology_integration": {
+    "source": "ling_hier.json",
+    "usage": "For the chosen concept token, the Markov engine is primed with domain_tokens (if any) to generate plausible real‑world variants.",
+    "token_slots": {
+      "prefix": "derived from domain_prefixes and taxonomy.prefix_classes",
+      "root": "concept token itself or domain_roots",
+      "suffix": "from domain_suffixes bounded by t_level complexity"
+    },
+    "generation_rules": {
+      "max_prefix_stack": 2,
+      "max_suffix_stack": 3,
+      "compound_probability": 0.1,
+      "domain_bias": "tokens specified at call time override the generic regex bank"
+    }
+  },
+
+  "domain_injection": {
+    "description": "Agnostic by default; domain‑specific tokens are passed separately and merged into template slots.",
+    "domain_token_structure": {
+      "prefixes": [],
+      "roots": [],
+      "suffixes": [],
+      "compounds": [],
+      "example_sentences": []
+    },
+    "merge_strategy": "Tokens replace the generic {concept} everywhere, and the morphological generator samples from the supplied lists weighted by frequency."
+  },
+
+  "lesson_attributes": {
+    "required_fields": ["lesson_id", "concept", "axis", "t_level", "template_used", "narrative_text", "examples"],
+    "scoring": {
+      "entity_extraction": {
+        "temporal": "regex from master_regex.json",
+        "numerical": "regex from master_regex.json",
+        "properties": "regex from master_regex.json"
+      },
+      "ngram_match": {
+        "min_required": 2,
+        "weights": {
+          "concept_token": 2.0,
+          "axis_specific": 1.5,
+          "domain_tokens": 1.0
+        }
+      }
+    }
+  },
+
+  "example_flat_lesson": {
+    "_note": "This shows how the schema fills out when a concept 'milk_production' is passed with axes WHAT, HOW.",
+    "concept": "milk_production",
+    "axis": "WHAT",
+    "level": "L2_morphology",
+    "t_level": "T2",
+    "domain_tokens": {
+      "prefixes": ["lact-", "bov-"],
+      "roots": ["milk", "cow", "udder"],
+      "suffixes": ["-ing", "-tion", "-ery"],
+      "compounds": ["milk_production", "dairy_farm"]
+    },
+    "generated_narrative": {
+      "story_text": "Milk production is built from the root 'milk' and the suffix '-tion', showing the process of producing milk. In dairy farming, you also see 'lactation' using the prefix 'lact-'. Understanding these morphemes helps decode complex terms.",
+      "question": "What is milk_production and how can it be defined morphologically?",
+      "examples": ["milk + ing = milking", "lact + ation = lactation", "bov + ine = bovine"],
+      "morph_breakdown": [
+        {"word": "lactation", "parse": ["lact- (prefix)", "ate (verb)", "-tion (noun)"]},
+        {"word": "milking", "parse": ["milk (root)", "-ing (continuous)"]}
+      ]
+    }
+  }
+}

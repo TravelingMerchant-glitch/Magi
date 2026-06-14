@@ -1,0 +1,590 @@
+{
+  "_schema": "ULCT English Classification v2.0",
+  "_description": "Comprehensive English composition rule set: adjective ordering, vowel & consonant classification, morphological patterns, word classes, syntax, register, and T-level gating. Designed as the canonical reference for token parsing and narrative generation in LING-FRAME.",
+  "_alignment": "ULCT PT01-PT07 + 6W1H + T0-M + R/Y/G gates",
+  "_last_updated": "2026-05-14",
+
+  "english_classification": {
+
+    "phonology": {
+      "description": "Sound system classification for grapheme-to-phoneme inference and phonotactic validation.",
+
+      "vowels": {
+        "monophthongs": {
+          "short": [
+            {"symbol": "æ", "graphemes": ["a"], "example": "cat", "length_ms": 80},
+            {"symbol": "ɛ", "graphemes": ["e"], "example": "bed", "length_ms": 85},
+            {"symbol": "ɪ", "graphemes": ["i"], "example": "bit", "length_ms": 75},
+            {"symbol": "ɒ", "graphemes": ["o"], "example": "hot", "length_ms": 80},
+            {"symbol": "ʌ", "graphemes": ["u"], "example": "cup", "length_ms": 80},
+            {"symbol": "ʊ", "graphemes": ["oo","u"], "example": "book", "length_ms": 75},
+            {"symbol": "ə", "graphemes": ["a","e","i","o","u"], "example": "about", "length_ms": 60, "note": "schwa—most common English vowel"}
+          ],
+          "long": [
+            {"symbol": "iː", "graphemes": ["ee","ea","ie","e_e"], "example": "sheep", "length_ms": 160},
+            {"symbol": "ɑː", "graphemes": ["ar","a"], "example": "father", "length_ms": 160},
+            {"symbol": "ɔː", "graphemes": ["or","aw","au","ough"], "example": "door", "length_ms": 160},
+            {"symbol": "uː", "graphemes": ["oo","u_e","ew"], "example": "food", "length_ms": 160},
+            {"symbol": "ɜː", "graphemes": ["ir","er","ur","ear"], "example": "bird", "length_ms": 155}
+          ]
+        },
+        "diphthongs": [
+          {"symbol": "eɪ", "graphemes": ["a_e","ai","ay"], "example": "face", "glide": "close_front"},
+          {"symbol": "aɪ", "graphemes": ["i_e","igh","y"], "example": "price", "glide": "close_front"},
+          {"symbol": "ɔɪ", "graphemes": ["oi","oy"], "example": "choice", "glide": "close_front"},
+          {"symbol": "aʊ", "graphemes": ["ou","ow"], "example": "mouth", "glide": "close_back"},
+          {"symbol": "əʊ", "graphemes": ["o_e","oa","ow"], "example": "goat", "glide": "close_back"},
+          {"symbol": "ɪə", "graphemes": ["ear","eer","ere"], "example": "near", "glide": "centre"},
+          {"symbol": "eə", "graphemes": ["air","are","ear"], "example": "square", "glide": "centre"},
+          {"symbol": "ʊə", "graphemes": ["ure","our"], "example": "cure", "glide": "centre"}
+        ],
+        "triphthongs": [
+          {"symbol": "aɪə", "example": "fire", "decomposition": ["aɪ","ə"]},
+          {"symbol": "aʊə", "example": "power", "decomposition": ["aʊ","ə"]}
+        ],
+        "vowel_reduction_rules": {
+          "unstressed_to_schwa": true,
+          "function_word_weak_forms": ["to→tə","for→fə","can→kən","and→ən"],
+          "t_level_availability": {"T0": false, "T1": true, "T2": true, "T3": true, "M": true}
+        }
+      },
+
+      "consonants": {
+        "manner": {
+          "plosive":     [{"ipa":"p","graphemes":["p","pp"]}, {"ipa":"b","graphemes":["b","bb"]}, {"ipa":"t","graphemes":["t","tt","ed"]}, {"ipa":"d","graphemes":["d","dd"]}, {"ipa":"k","graphemes":["c","k","ck","ch"]}, {"ipa":"g","graphemes":["g","gg"]}],
+          "fricative":   [{"ipa":"f","graphemes":["f","ff","ph","gh"]}, {"ipa":"v","graphemes":["v"]}, {"ipa":"θ","graphemes":["th"]}, {"ipa":"ð","graphemes":["th"]}, {"ipa":"s","graphemes":["s","ss","c"]}, {"ipa":"z","graphemes":["z","zz","s"]}, {"ipa":"ʃ","graphemes":["sh","ti","ci"]}, {"ipa":"ʒ","graphemes":["si","su"]}, {"ipa":"h","graphemes":["h"]}],
+          "affricate":   [{"ipa":"tʃ","graphemes":["ch","tch"]}, {"ipa":"dʒ","graphemes":["j","ge","dge"]}],
+          "nasal":       [{"ipa":"m","graphemes":["m","mm"]}, {"ipa":"n","graphemes":["n","nn"]}, {"ipa":"ŋ","graphemes":["ng"]}],
+          "liquid":      [{"ipa":"l","graphemes":["l","ll"]}, {"ipa":"r","graphemes":["r","rr","wr"]}],
+          "glide":       [{"ipa":"j","graphemes":["y"]}, {"ipa":"w","graphemes":["w","wh"]}]
+        },
+        "voicing_pairs": [
+          ["p","b"],["t","d"],["k","g"],["f","v"],["θ","ð"],["s","z"],["ʃ","ʒ"],["tʃ","dʒ"]
+        ],
+        "phonotactic_constraints": {
+          "max_onset_cluster": 3,
+          "max_coda_cluster": 4,
+          "legal_onset_3": ["spr","str","skr","spl","skw"],
+          "illegal_onsets": ["ps","pn","kn","gn","ts","ks","dv","zb","ŋ","ʒ","θr"],
+          "illegal_codas": ["h","j","w"],
+          "t_level_availability": {"T0": "basic_check","T1": "full_check","T2": "full_check","T3": "full_check","M": "full_check"}
+        }
+      },
+
+      "syllable": {
+        "structures": {
+          "V":    {"example": "a", "frequency": "rare"},
+          "CV":   {"example": "go", "frequency": "common"},
+          "VC":   {"example": "at", "frequency": "common"},
+          "CVC":  {"example": "cat", "frequency": "most_common"},
+          "CCVC": {"example": "stop", "frequency": "common"},
+          "CVCC": {"example": "help", "frequency": "common"},
+          "CCVCC":{"example": "stand", "frequency": "common"},
+          "CCCVCC":{"example":"sprint","frequency":"rare"}
+        },
+        "stress_patterns": {
+          "two_syllable_noun": "first_syllable",
+          "two_syllable_verb": "second_syllable",
+          "three_syllable": "antepenultimate_tendency",
+          "compound_noun": "first_element",
+          "compound_adjective": "second_element",
+          "exceptions": ["hotel","machine","police"]
+        }
+      }
+    },
+
+    "morphology": {
+      "description": "Word formation rules: inflection, derivation, and compounding with T-level gating.",
+
+      "inflectional_morphemes": [
+        {"suffix": "-s/-es", "function": "plural", "pos_attaches": "noun", "t_level": "T0", "examples": ["cats","boxes"]},
+        {"suffix": "-'s", "function": "possessive", "pos_attaches": "noun", "t_level": "T1", "examples": ["cow's"]},
+        {"suffix": "-s", "function": "3rd_person_singular", "pos_attaches": "verb", "t_level": "T1", "examples": ["walks"]},
+        {"suffix": "-ed", "function": "past_tense", "pos_attaches": "verb", "t_level": "T1", "examples": ["walked"]},
+        {"suffix": "-ing", "function": "progressive", "pos_attaches": "verb", "t_level": "T1", "examples": ["walking"]},
+        {"suffix": "-en", "function": "past_participle", "pos_attaches": "verb", "t_level": "T2", "examples": ["eaten"]},
+        {"suffix": "-er", "function": "comparative", "pos_attaches": "adj", "t_level": "T2", "examples": ["faster"]},
+        {"suffix": "-est", "function": "superlative", "pos_attaches": "adj", "t_level": "T2", "examples": ["fastest"]}
+      ],
+
+      "derivational_morphemes": {
+        "nominalizers": [
+          {"suffix": "-tion/-sion", "from_pos": "verb", "meaning": "process/result", "t_level": "T2", "examples": ["production","decision"]},
+          {"suffix": "-ment", "from_pos": "verb", "meaning": "result/state", "t_level": "T2", "examples": ["development"]},
+          {"suffix": "-ness", "from_pos": "adj", "meaning": "quality/state", "t_level": "T2", "examples": ["happiness"]},
+          {"suffix": "-ity", "from_pos": "adj", "meaning": "quality/state", "t_level": "T3", "examples": ["ability"]},
+          {"suffix": "-er/-or", "from_pos": "verb", "meaning": "agent", "t_level": "T1", "examples": ["teacher","actor"]},
+          {"suffix": "-ism", "from_pos": "noun/adj", "meaning": "doctrine/system", "t_level": "T3", "examples": ["capitalism"]},
+          {"suffix": "-ship", "from_pos": "noun", "meaning": "state/condition", "t_level": "T2", "examples": ["friendship"]},
+          {"suffix": "-hood", "from_pos": "noun", "meaning": "state/group", "t_level": "T2", "examples": ["childhood"]}
+        ],
+        "adjectivalizers": [
+          {"suffix": "-able/-ible", "from_pos": "verb", "meaning": "capable_of", "t_level": "T2", "examples": ["readable"]},
+          {"suffix": "-ous", "from_pos": "noun", "meaning": "full_of", "t_level": "T3", "examples": ["dangerous"]},
+          {"suffix": "-ive", "from_pos": "verb", "meaning": "tending_to", "t_level": "T3", "examples": ["active"]},
+          {"suffix": "-al", "from_pos": "noun", "meaning": "relating_to", "t_level": "T2", "examples": ["national"]},
+          {"suffix": "-y", "from_pos": "noun", "meaning": "characterized_by", "t_level": "T1", "examples": ["milky"]},
+          {"suffix": "-ish", "from_pos": "adj/noun", "meaning": "somewhat", "t_level": "T2", "examples": ["reddish"]},
+          {"suffix": "-like", "from_pos": "noun", "meaning": "resembling", "t_level": "T2", "examples": ["lifelike"]},
+          {"suffix": "-less", "from_pos": "noun", "meaning": "without", "t_level": "T2", "examples": ["endless"]},
+          {"suffix": "-ful", "from_pos": "noun", "meaning": "full_of", "t_level": "T2", "examples": ["hopeful"]}
+        ],
+        "verbalizers": [
+          {"suffix": "-ize/-ise", "from_pos": "noun/adj", "meaning": "make/become", "t_level": "T3", "examples": ["modernize"]},
+          {"suffix": "-ify", "from_pos": "noun/adj", "meaning": "make", "t_level": "T3", "examples": ["clarify"]},
+          {"suffix": "-ate", "from_pos": "noun", "meaning": "act_upon", "t_level": "T3", "examples": ["activate"]},
+          {"suffix": "-en", "from_pos": "adj", "meaning": "make", "t_level": "T2", "examples": ["widen"]}
+        ],
+        "adverbializers": [
+          {"suffix": "-ly", "from_pos": "adj", "meaning": "manner", "t_level": "T1", "examples": ["quickly"]},
+          {"suffix": "-ward(s)", "from_pos": "noun/adj", "meaning": "direction", "t_level": "T2", "examples": ["forward"]},
+          {"suffix": "-wise", "from_pos": "noun", "meaning": "with_regard_to", "t_level": "T3", "examples": ["clockwise"]}
+        ]
+      },
+
+      "prefixes": {
+        "negation": [
+          {"prefix": "un-", "meaning": "not", "t_level": "T1", "examples": ["unhappy"]},
+          {"prefix": "in-/im-/il-/ir-", "meaning": "not", "t_level": "T2", "examples": ["inactive","impossible"]},
+          {"prefix": "non-", "meaning": "not", "t_level": "T2", "examples": ["nonessential"]},
+          {"prefix": "dis-", "meaning": "reverse/not", "t_level": "T2", "examples": ["disagree"]},
+          {"prefix": "a-", "meaning": "not/without", "t_level": "T3", "examples": ["amoral"]}
+        ],
+        "time": [
+          {"prefix": "pre-", "meaning": "before", "t_level": "T2", "examples": ["preview"]},
+          {"prefix": "post-", "meaning": "after", "t_level": "T2", "examples": ["postpone"]},
+          {"prefix": "ante-", "meaning": "before", "t_level": "T3", "examples": ["anteroom"]},
+          {"prefix": "fore-", "meaning": "before", "t_level": "T2", "examples": ["forecast"]}
+        ],
+        "location": [
+          {"prefix": "sub-", "meaning": "under", "t_level": "T2", "examples": ["submarine"]},
+          {"prefix": "super-", "meaning": "above", "t_level": "T2", "examples": ["superimpose"]},
+          {"prefix": "inter-", "meaning": "between", "t_level": "T2", "examples": ["international"]},
+          {"prefix": "intra-", "meaning": "within", "t_level": "T3", "examples": ["intravenous"]},
+          {"prefix": "trans-", "meaning": "across", "t_level": "T3", "examples": ["transport"]}
+        ],
+        "quantity_degree": [
+          {"prefix": "re-", "meaning": "again", "t_level": "T1", "examples": ["rewrite"]},
+          {"prefix": "over-", "meaning": "excessive", "t_level": "T2", "examples": ["overcook"]},
+          {"prefix": "under-", "meaning": "insufficient", "t_level": "T2", "examples": ["underestimate"]},
+          {"prefix": "semi-", "meaning": "half", "t_level": "T2", "examples": ["semicircle"]},
+          {"prefix": "multi-", "meaning": "many", "t_level": "T2", "examples": ["multitask"]},
+          {"prefix": "micro-", "meaning": "small", "t_level": "T3", "examples": ["microscope"]},
+          {"prefix": "macro-", "meaning": "large", "t_level": "T3", "examples": ["macroeconomics"]},
+          {"prefix": "hyper-", "meaning": "extreme", "t_level": "T3", "examples": ["hyperactive"]}
+        ]
+      },
+
+      "compounding": {
+        "patterns": {
+          "noun_noun": {"example": "milk_production","t_level":"T1","productivity":"high","stress":"first_element"},
+          "adj_noun": {"example": "blackboard","t_level":"T1","productivity":"high","stress":"first_element"},
+          "verb_noun": {"example": "breakfast","t_level":"T2","productivity":"moderate","stress":"first_element"},
+          "noun_verb": {"example": "sunrise","t_level":"T2","productivity":"moderate","stress":"first_element"},
+          "adj_adj": {"example": "bittersweet","t_level":"T2","productivity":"low","stress":"variable"},
+          "verb_particle": {"example": "breakdown","t_level":"T2","productivity":"high","stress":"first_element"},
+          "three_part": {"example": "father_in_law","t_level":"T3","productivity":"low","stress":"first_element"}
+        },
+        "compound_semantics": [
+          {"relation":"made_of","examples":["wooden_chair","steel_beam"]},
+          {"relation":"purpose","examples":["milking_parlour","feeding_trough"]},
+          {"relation":"location","examples":["pasture_grass","barn_cat"]},
+          {"relation":"agent","examples":["cow_milk","farmer_decision"]},
+          {"relation":"time","examples":["morning_milking","spring_calving"]}
+        ]
+      }
+    },
+
+    "word_classes": {
+      "description": "Part-of-speech categories with subclasses, frequency bands, and T-level defaults.",
+
+      "nouns": {
+        "subclasses": {
+          "concrete_count": {"examples":["cow","bucket","farm"],"t_level_min":"T0","determiners":["a/an","the","many","few"]},
+          "concrete_mass": {"examples":["milk","water","grass"],"t_level_min":"T0","determiners":["some","much","little"]},
+          "abstract": {"examples":["production","health","quality"],"t_level_min":"T2","determiners":["the","some"]},
+          "proper": {"examples":["Holstein","Jersey","Fonterra"],"t_level_min":"T0","determiners":[]},
+          "collective": {"examples":["herd","flock","team"],"t_level_min":"T2","verb_agreement":"singular_or_plural"}
+        },
+        "nominal_features": {
+          "number": ["singular","plural"],
+          "countability": ["count","mass","dual"],
+          "possession": ["none","s_genitive","of_genitive"],
+          "definiteness": ["indefinite","definite","generic"]
+        }
+      },
+
+      "verbs": {
+        "subclasses": {
+          "action_transitive": {"examples":["milk","feed","move"],"t_level_min":"T0","valency":"SVO"},
+          "action_intransitive": {"examples":["walk","graze","rest"],"t_level_min":"T0","valency":"SV"},
+          "state": {"examples":["be","exist","remain"],"t_level_min":"T0","valency":"SV(C)"},
+          "perception": {"examples":["see","hear","feel"],"t_level_min":"T1","valency":"SVO"},
+          "cognition": {"examples":["know","think","believe"],"t_level_min":"T2","valency":"SVO/SV-that"},
+          "communication": {"examples":["say","tell","explain"],"t_level_min":"T1","valency":"SVO/SV-to"},
+          "causative": {"examples":["make","cause","enable"],"t_level_min":"T3","valency":"SVO-V"},
+          "modal_auxiliary": {"examples":["can","must","should","may"],"t_level_min":"T2","valency":"S-AUX-V"},
+          "primary_auxiliary": {"examples":["be","have","do"],"t_level_min":"T1","valency":"S-AUX-V"}
+        },
+        "verbal_features": {
+          "tense": ["present","past","future"],
+          "aspect": ["simple","progressive","perfect","perfect_progressive"],
+          "voice": ["active","passive","middle"],
+          "mood": ["indicative","imperative","subjunctive","conditional"],
+          "modality": ["epistemic","deontic","dynamic","alethic"],
+          "finiteness": ["finite","non_finite_infinitive","non_finite_gerund","non_finite_participle"]
+        },
+        "irregular_verbs": {
+          "count": "~200_common",
+          "patterns": [
+            {"class":"AAA","examples":["cut","put","set"],"t_level":"T1"},
+            {"class":"ABB","examples":["buy/bought","think/thought"],"t_level":"T1"},
+            {"class":"ABA","examples":["run/ran/run","come/came/come"],"t_level":"T1"},
+            {"class":"ABC","examples":["sing/sang/sung","drink/drank/drunk"],"t_level":"T2"}
+          ]
+        }
+      },
+
+      "adjectives": {
+        "subclasses": {
+          "descriptive": {"examples":["large","red","old"],"t_level_min":"T0","gradable":true},
+          "evaluative": {"examples":["good","terrible","important"],"t_level_min":"T1","gradable":true},
+          "relational": {"examples":["dairy","bovine","agricultural"],"t_level_min":"T2","gradable":false},
+          "technical": {"examples":["lactating","ruminant","photosynthetic"],"t_level_min":"T3","gradable":false},
+          "participial": {"examples":["milking","broken","exciting"],"t_level_min":"T1","gradable":"variable"}
+        },
+        "adjective_ordering": {
+          "description": "Pre-nominal sequence by cognitive distance from noun (intrinsic → extrinsic)",
+          "slots": [
+            {"position":1, "class":"determiner", "examples":["the","a","this","those","my","some"]},
+            {"position":2, "class":"opinion", "examples":["lovely","terrible","beautiful","important","good"]},
+            {"position":3, "class":"size", "examples":["tiny","large","enormous","small","tall"]},
+            {"position":4, "class":"physical_quality", "examples":["smooth","rough","soft","hard","wet"]},
+            {"position":5, "class":"shape", "examples":["round","square","flat","curved","cylindrical"]},
+            {"position":6, "class":"age", "examples":["old","new","young","ancient","modern"]},
+            {"position":7, "class":"color", "examples":["purple","red","green","brown","spotted"]},
+            {"position":8, "class":"origin", "examples":["French","Japanese","local","imported"]},
+            {"position":9, "class":"material", "examples":["wooden","steel","silk","concrete"]},
+            {"position":10,"class":"type", "examples":["rocking","electric","manual","automatic"]},
+            {"position":11,"class":"purpose", "examples":["milking","feeding","racing","breeding"]}
+          ],
+          "post_nominal_position": {
+            "description": "Adjectives follow noun in specific constructions",
+            "triggers": ["indefinite_pronoun_head","fixed_phrases","reduced_relative_clause","poetic_archaic"],
+            "examples": ["something useful","attorney general","the cows present","a pasture green"]
+          },
+          "coordinate_vs_cumulative": {
+            "coordinate": {"test":"can_insert_'and'","comma_rule":"separate_with_comma","example":"a tall, dark, handsome stranger"},
+            "cumulative": {"test":"cannot_insert_'and'","comma_rule":"no_comma","example":"a lovely little old French wooden chair"}
+          }
+        },
+        "comparison": {
+          "regular": {"comparative":"-er","superlative":"-est","applies_to":"one_syllable_and_some_two_syllable"},
+          "periphrastic": {"comparative":"more","superlative":"most","applies_to":"three_plus_syllables"},
+          "irregular": [{"positive":"good","comparative":"better","superlative":"best"},{"positive":"bad","comparative":"worse","superlative":"worst"},{"positive":"little","comparative":"less","superlative":"least"},{"positive":"much/many","comparative":"more","superlative":"most"}]
+        }
+      },
+
+      "adverbs": {
+        "subclasses": {
+          "manner": {"examples":["quickly","carefully","well"],"t_level_min":"T1","position":"flexible","question":"HOW"},
+          "time": {"examples":["yesterday","soon","already"],"t_level_min":"T1","position":"initial_or_final","question":"WHEN"},
+          "place": {"examples":["here","there","everywhere"],"t_level_min":"T1","position":"final","question":"WHERE"},
+          "frequency": {"examples":["always","often","sometimes","never"],"t_level_min":"T1","position":"mid_before_main_verb","question":"HOW_OFTEN"},
+          "degree": {"examples":["very","quite","too","enough"],"t_level_min":"T2","position":"before_adj_adv","question":"HOW_MUCH"},
+          "stance": {"examples":["frankly","obviously","perhaps"],"t_level_min":"T3","position":"initial","question":"HOW_CERTAIN"},
+          "linking": {"examples":["however","therefore","moreover"],"t_level_min":"T3","position":"initial","question":"HOW_CONNECTED"}
+        }
+      },
+
+      "determiners": {
+        "subclasses": {
+          "articles": {"definite":["the"],"indefinite":["a","an"],"t_level_min":"T0"},
+          "demonstratives": {"proximal":["this","these"],"distal":["that","those"],"t_level_min":"T0"},
+          "possessives": ["my","your","his","her","its","our","their"],
+          "quantifiers": ["some","any","many","much","few","little","several","all","both","each","every","no"],
+          "wh_determiners": ["which","what","whose"]
+        }
+      },
+
+      "pronouns": {
+        "subclasses": {
+          "personal_subject": ["I","you","he","she","it","we","they"],
+          "personal_object": ["me","you","him","her","it","us","them"],
+          "possessive": ["mine","yours","his","hers","its","ours","theirs"],
+          "reflexive": ["myself","yourself","himself","herself","itself","ourselves","themselves"],
+          "demonstrative": ["this","that","these","those"],
+          "interrogative": ["who","whom","whose","which","what"],
+          "relative": ["who","whom","whose","which","that"],
+          "indefinite": ["someone","anyone","everyone","no_one","something","anything","everything","nothing"],
+          "reciprocal": ["each_other","one_another"]
+        },
+        "agreement_rules": {
+          "gender": "natural_gender_only_(he/she/it)",
+          "number": "singular/plural",
+          "case": "subjective/objective/possessive/reflexive",
+          "animacy": "who(anim)/which(inanim)/that(both)"
+        }
+      },
+
+      "prepositions": {
+        "subclasses": {
+          "spatial": ["in","on","at","under","over","between","among","through","across","beside","near"],
+          "temporal": ["before","after","during","since","until","by","at","in","on"],
+          "directional": ["to","from","into","onto","out_of","toward","away_from"],
+          "causal_purpose": ["because_of","due_to","for","from","out_of"],
+          "instrumental": ["with","by","via","through"],
+          "accompaniment": ["with","along_with","together_with"],
+          "dative": ["to","for"]
+        },
+        "stranding": {"allowed":true,"t_level":"T2","examples":["Who did you talk to?","the chair I sat on"]},
+        "pied_piping": {"allowed":true,"t_level":"T3","register":"formal","examples":["To whom did you talk?","the chair on which I sat"]}
+      },
+
+      "conjunctions": {
+        "coordinating": ["and","or","but","nor","for","so","yet"],
+        "correlative": [["both","and"],["either","or"],["neither","nor"],["not_only","but_also"],["whether","or"]],
+        "subordinating": {
+          "time": ["when","while","after","before","since","until","as_soon_as"],
+          "cause": ["because","since","as","now_that"],
+          "condition": ["if","unless","provided_that","as_long_as"],
+          "concession": ["although","though","even_though","while","whereas"],
+          "purpose": ["so_that","in_order_that"],
+          "result": ["so...that","such...that"],
+          "comparison": ["than","as...as"]
+        }
+      },
+
+      "interjections": {
+        "primary": ["oh","ah","wow","oops","ouch","hey","um","er"],
+        "secondary": ["well","right","okay","so","now","anyway"],
+        "domain_specific": [],
+        "t_level": "T0",
+        "register_note": "Informal; avoid in T3+ academic/technical register unless in direct quotation"
+      }
+    },
+
+    "syntax": {
+      "description": "Phrase structure, clause patterns, and sentence types with T-level availability.",
+
+      "phrase_types": {
+        "noun_phrase": {
+          "structures": {
+            "bare_n": {"t_level":"T0","example":"cows"},
+            "det_n": {"t_level":"T0","example":"the cow"},
+            "det_adj_n": {"t_level":"T1","example":"the brown cow"},
+            "det_adj_adj_n": {"t_level":"T2","example":"the large brown cow"},
+            "det_adj_adj_adj_n": {"t_level":"T2","example":"the lovely large brown cow"},
+            "n_pp": {"t_level":"T2","example":"the cow in the paddock"},
+            "n_rel": {"t_level":"T2","example":"the cow that produces most milk"},
+            "det_adj_n_pp_rel": {"t_level":"T3","example":"the large brown cow in the paddock that produces most milk"}
+          }
+        },
+        "verb_phrase": {
+          "structures": {
+            "v": {"t_level":"T0","example":"sleeps"},
+            "v_np": {"t_level":"T0","example":"produces milk"},
+            "v_pp": {"t_level":"T1","example":"walks to the shed"},
+            "v_np_pp": {"t_level":"T2","example":"puts the calf in the pen"},
+            "v_comp": {"t_level":"T1","example":"is healthy"},
+            "v_np_comp": {"t_level":"T3","example":"considers the cow healthy"},
+            "aux_v": {"t_level":"T1","example":"is sleeping"},
+            "aux_aux_v": {"t_level":"T2","example":"has been sleeping"},
+            "modal_aux_v": {"t_level":"T2","example":"should produce"},
+            "modal_aux_aux_v": {"t_level":"T3","example":"should have been producing"}
+          }
+        },
+        "prepositional_phrase": {
+          "structures": {
+            "p_np": {"t_level":"T1","example":"in the paddock"},
+            "p_np_pp": {"t_level":"T2","example":"in the paddock near the gate"},
+            "p_vp_gerund": {"t_level":"T3","example":"by milking the cows"}
+          }
+        }
+      },
+
+      "clause_patterns": {
+        "intransitive_sv": {"example":"Cows graze.","t_level":"T0","valency":1},
+        "transitive_svo": {"example":"The farmer milks the cow.","t_level":"T0","valency":2},
+        "ditransitive_svoo": {"example":"The farmer gives the calf milk.","t_level":"T2","valency":3},
+        "complex_transitive_svoc": {"example":"The farmer considers the cow healthy.","t_level":"T3","valency":3},
+        "copular_svc": {"example":"The cow is healthy.","t_level":"T0","valency":2},
+        "existential_there": {"example":"There is a cow in the paddock.","t_level":"T1","valency":1},
+        "cleft_it": {"example":"It is the farmer who milks the cows.","t_level":"T3","valency":"complex"},
+        "cleft_wh": {"example":"What the farmer does is milk the cows.","t_level":"T3","valency":"complex"}
+      },
+
+      "sentence_types": {
+        "simple": {"t_level":"T0","example":"The cow produces milk.","max_clauses":1},
+        "compound": {"t_level":"T1","example":"The cow produces milk and the calf drinks it.","max_clauses":"2_independent"},
+        "complex": {"t_level":"T2","example":"The cow that stands in the paddock produces the most milk.","max_clauses":"1_main_+_1_subordinate"},
+        "compound_complex": {"t_level":"T3","example":"The cow that stands in the paddock produces the most milk, but the young calf still needs extra feed.","max_clauses":"2+_mixed"}
+      },
+
+      "information_structure": {
+        "canonical_order": "SVO",
+        "fronting": {"t_level":"T2","example":"The milk, the farmer collects daily.","effect":"topicalization"},
+        "clefting": {"t_level":"T3","example":"It is the morning milking that matters most.","effect":"focus"},
+        "passivization": {"t_level":"T2","example":"The cows are milked twice daily.","effect":"patient_promotion"},
+        "extraposition": {"t_level":"T3","example":"It is important that cows are milked on time.","effect":"end_weight"},
+        "there_insertion": {"t_level":"T1","example":"There are fifty cows in the herd.","effect":"presentational"}
+      }
+    },
+
+    "register_and_style": {
+      "description": "Formality levels, domain registers, and stylistic dimensions.",
+
+      "formality_levels": {
+        "intimate": {"t_level":"T0","features":["ellipsis","inside_jokes","pet_names"],"context":"family_close_friends"},
+        "casual": {"t_level":"T0","features":["contractions","slang","sentence_fragments","discourse_markers"],"context":"friends_peers"},
+        "neutral": {"t_level":"T1","features":["standard_grammar","some_contractions","everyday_vocabulary"],"context":"general_public"},
+        "formal": {"t_level":"T2","features":["full_forms","complex_sentences","hedging","passive_voice"],"context":"professional_academic"},
+        "technical": {"t_level":"T3","features":["domain_terminology","nominalization","precise_measurement","objective_stance"],"context":"specialist_audience"},
+        "ceremonial": {"t_level":"M","features":["archaic_forms","fixed_formulae","elaborate_syntax"],"context":"legal_religious_ceremonial"}
+      },
+
+      "domain_registers": {
+        "dairy_farming": {
+          "technical_terms": ["lactation","somatic_cell_count","dry_period","colostrum","rumen","total_mixed_ration"],
+          "colloquial_terms": ["milking","cuppacoffee_time","break_feeding","springer"],
+          "verb_preferences": ["manage","monitor","record","treat","rotate"],
+          "measurement_conventions": ["kg_milk_solids","litres_per_day","cows_per_hectare"]
+        },
+        "engineering": {
+          "technical_terms": ["torque","tensile_strength","thermal_conductivity","load_bearing","shear_force"],
+          "verb_preferences": ["design","calculate","fabricate","test","deploy"],
+          "measurement_conventions": ["MPa","kN","rpm","°C","mm"]
+        },
+        "academic": {
+          "features": ["hedging","citation","nominalization","impersonal_style","cautious_language"],
+          "hedging_devices": ["may","might","could","appears_to","suggests","potentially","arguably"],
+          "boosting_devices": ["clearly","undoubtedly","demonstrably","it_is_evident_that"]
+        }
+      }
+    },
+
+    "discourse_structure": {
+      "description": "Coherence, cohesion, and discourse management devices.",
+
+      "cohesion_devices": {
+        "reference": {
+          "anaphoric": {"example":"The cow... She...","t_level":"T1"},
+          "cataphoric": {"example":"Although she was tired, the cow...","t_level":"T3"},
+          "exophoric": {"example":"That cow over there...","t_level":"T1"},
+          "comparative": {"example":"the other cow","t_level":"T1"}
+        },
+        "substitution": {
+          "nominal": {"example":"I'll take the brown one.","t_level":"T2"},
+          "verbal": {"example":"She milks well, and he does too.","t_level":"T2"},
+          "clausal": {"example":"Is the cow ready? I think so.","t_level":"T2"}
+        },
+        "ellipsis": {
+          "nominal": {"example":"The brown cows are healthy; the black [cows] are not.","t_level":"T3"},
+          "verbal": {"example":"She has milked today, and he has [milked] too.","t_level":"T3"},
+          "clausal": {"example":"Will the cow produce well? She should [produce well].","t_level":"T3"}
+        },
+        "conjunction": {
+          "additive": ["and","also","moreover","furthermore","in_addition"],
+          "adversative": ["but","however","yet","nevertheless","on_the_other_hand"],
+          "causal": ["because","so","therefore","thus","consequently"],
+          "temporal": ["then","next","afterwards","meanwhile","subsequently"]
+        },
+        "lexical_cohesion": {
+          "repetition": {"t_level":"T0","effect":"emphasis_clarity"},
+          "synonymy": {"t_level":"T2","effect":"variety","example":"cow→bovine→animal"},
+          "hyponymy": {"t_level":"T2","effect":"specification","example":"animal→cow→Jersey"},
+          "meronymy": {"t_level":"T3","effect":"part_whole","example":"cow→udder→teat"},
+          "collocation": {"t_level":"T2","effect":"naturalness","example":"dairy_cow","milk_production"}
+        }
+      },
+
+      "topic_management": {
+        "introduction": {"devices":["As_for...","Regarding...","Turning_to...","Let's_consider..."],"t_level":"T2"},
+        "continuation": {"devices":["In_the_same_way...","Similarly...","Furthermore..."],"t_level":"T2"},
+        "shift": {"devices":["On_a_different_note...","By_the_way...","Incidentally..."],"t_level":"T2"},
+        "return": {"devices":["Returning_to...","As_I_was_saying...","To_come_back_to..."],"t_level":"T3"},
+        "digression": {"devices":["This_reminds_me...","Speaking_of_which..."],"t_level":"T2"},
+        "closure": {"devices":["In_summary...","To_conclude...","Finally...","In_brief..."],"t_level":"T1"}
+      }
+    },
+
+    "t_level_gating": {
+      "description": "Which classification features are available at each T-level for generation and assessment.",
+      "T0": {
+        "phonology": ["monophthongs.short","consonants.manner.plosive","consonants.manner.nasal","syllable.structures.CV","syllable.structures.CVC"],
+        "morphology": ["inflectional_morphemes.plural","inflectional_morphemes.possessive"],
+        "word_classes": ["nouns.concrete","verbs.action_transitive","verbs.action_intransitive","adjectives.descriptive","determiners.articles","determiners.demonstratives","pronouns.personal_subject"],
+        "syntax": ["phrase_types.noun_phrase.bare_n","phrase_types.noun_phrase.det_n","phrase_types.verb_phrase.v","phrase_types.verb_phrase.v_np","clause_patterns.intransitive_sv","clause_patterns.transitive_svo","clause_patterns.copular_svc","sentence_types.simple"],
+        "adjectives_max": 1,
+        "discourse": ["cohesion_devices.lexical_cohesion.repetition"]
+      },
+      "T1": {
+        "extends": "T0",
+        "add": ["monophthongs.long","diphthongs.eɪ","diphthongs.aɪ","inflectional_morphemes.3rd_person","inflectional_morphemes.past_tense","inflectional_morphemes.progressive","derivational_morphemes.adverbializers.ly","derivational_morphemes.nominalizers.er","prefixes.negation.un","prefixes.quantity_degree.re","compounding.patterns.noun_noun","compounding.patterns.adj_noun","word_classes.verbs.perception","word_classes.verbs.communication","word_classes.verbs.primary_auxiliary","word_classes.adjectives.evaluative","word_classes.adjectives.participial","word_classes.adverbs.manner","word_classes.adverbs.time","word_classes.adverbs.place","word_classes.adverbs.frequency","word_classes.prepositions.spatial","word_classes.prepositions.temporal","sentence_types.compound","information_structure.there_insertion","cohesion_devices.reference.anaphoric","cohesion_devices.conjunction.additive","cohesion_devices.lexical_cohesion.collocation"],
+        "adjectives_max": 2
+      },
+      "T2": {
+        "extends": "T1",
+        "add": ["diphthongs.full_set","consonants.manner.full_set","morphology.full_inflectional","morphology.full_derivational","prefixes.full_set","compounding.all_patterns","word_classes.nouns.abstract","word_classes.nouns.collective","word_classes.verbs.cognition","word_classes.verbs.modal_auxiliary","word_classes.adjectives.relational","word_classes.adjectives.comparison.all","word_classes.adverbs.degree","word_classes.determiners.quantifiers","word_classes.prepositions.all","word_classes.conjunctions.subordinating","sentence_types.complex","information_structure.fronting","information_structure.passivization","register.formal","cohesion_devices.substitution","cohesion_devices.lexical_cohesion.synonymy","cohesion_devices.lexical_cohesion.hyponymy","discourse.topic_management.full"],
+        "adjectives_max": 3
+      },
+      "T3": {
+        "extends": "T2",
+        "add": ["phonology.triphthongs","phonology.vowel_reduction_rules","morphology.advanced_derivational","morphology.advanced_prefix","compounding.patterns.three_part","word_classes.verbs.causative","word_classes.adjectives.technical","word_classes.adverbs.stance","word_classes.adverbs.linking","word_classes.prepositions.stranding","word_classes.prepositions.pied_piping","sentence_types.compound_complex","information_structure.clefting","information_structure.extraposition","register.technical","cohesion_devices.reference.cataphoric","cohesion_devices.ellipsis","cohesion_devices.lexical_cohesion.meronymy","discourse.topic_management.digression","discourse.topic_management.return"],
+        "adjectives_max": 4
+      },
+      "M": {
+        "extends": "T3",
+        "add": ["all_features_unrestricted","creative_deviation_permitted_with_audit","register.ceremonial","domain_override_priority","intertextual_reference","stylistic_manipulation","rule_breaking_with_explicit_trigger_conditions"],
+        "adjectives_max": 6,
+        "deviation_audit_required": true
+      }
+    },
+
+    "6w1h_axis_relevance": {
+      "description": "Which classification features are most relevant for each 6W1H axis in narrative generation.",
+      "WHAT": {
+        "priority_word_classes": ["nouns","adjectives.descriptive","adjectives.relational"],
+        "priority_syntax": ["copular_svc","transitive_svo"],
+        "priority_morphology": ["nominalizers","compounding.patterns.noun_noun"],
+        "priority_discourse": ["cohesion_devices.lexical_cohesion.repetition","cohesion_devices.lexical_cohesion.hyponymy"]
+      },
+      "HOW": {
+        "priority_word_classes": ["verbs.action","verbs.process","adverbs.manner"],
+        "priority_syntax": ["transitive_svo","complex.clause_purpose","information_structure.passivization"],
+        "priority_morphology": ["verbalizers","suffixes.progressive","prefixes.quantity_degree.re"],
+        "priority_discourse": ["cohesion_devices.conjunction.temporal","cohesion_devices.conjunction.causal"]
+      },
+      "WHY": {
+        "priority_word_classes": ["verbs.cognition","verbs.causative","adverbs.stance"],
+        "priority_syntax": ["complex.clause_cause","cleft_it"],
+        "priority_morphology": ["nominalizers.tion","prefixes.negation"],
+        "priority_discourse": ["cohesion_devices.conjunction.causal"]
+      },
+      "WHERE": {
+        "priority_word_classes": ["prepositions.spatial","adverbs.place","nouns.concrete_count"],
+        "priority_syntax": ["noun_phrase.n_pp","there_insertion"],
+        "priority_morphology": ["prefixes.location"],
+        "priority_discourse": ["cohesion_devices.reference.exophoric"]
+      },
+      "WHEN": {
+        "priority_word_classes": ["adverbs.time","adverbs.frequency","prepositions.temporal"],
+        "priority_syntax": ["complex.clause_time"],
+        "priority_morphology": ["prefixes.time","inflectional_morphemes.past_tense"],
+        "priority_discourse": ["cohesion_devices.conjunction.temporal"]
+      },
+      "WHO": {
+        "priority_word_classes": ["nouns.proper","pronouns.personal","nouns.agentive"],
+        "priority_syntax": ["transitive_svo","passivization"],
+        "priority_morphology": ["nominalizers.er/or"],
+        "priority_discourse": ["cohesion_devices.reference.anaphoric"]
+      },
+      "WHICH": {
+        "priority_word_classes": ["adjectives.comparison","determiners.wh_determiners","adjectives.evaluative"],
+        "priority_syntax": ["complex.clause_comparison","cleft_wh"],
+        "priority_morphology": ["adjectivalizers","prefixes.negation"],
+        "priority_discourse": ["cohesion_devices.substitution","cohesion_devices.lexical_cohesion.synonymy"]
+      }
+    }
+  }
+}

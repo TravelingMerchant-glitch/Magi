@@ -1,0 +1,1142 @@
+{
+  "_schema": "langmatrix_index_v1",
+  "_description": "Machine-readable index of ULCT pt01-pt31 langmatrix layers. Each entry maps a document to its series, ULCT level, eligible 6W1H axes, tier/bloom requirements, domain applicability, and search keywords. Used by cascade_engine probe() and _fill_axis() for coverage scoring and sampling without parsing 31 markdown files at runtime.",
+  "_source": "core/Regex/langmatrix/Index.md + pt01-pt31.md",
+  "_axes_legend": {
+    "WHAT": "Identity/definition \u2014 what this entity IS",
+    "WHERE": "Location, context, domain \u2014 where it applies",
+    "WHEN": "Temporal \u2014 when it occurs or applies",
+    "WHO": "Agent/role \u2014 who uses or is affected",
+    "HOW": "Process/method \u2014 how it works",
+    "WHY": "Causation/purpose \u2014 why it exists or matters",
+    "WHICH": "Selection/comparison \u2014 which variant or option"
+  },
+  "_tier_legend": {
+    "T0": "No exposure \u2014 cannot perform",
+    "T1": "Tactical \u2014 can perform with supervision",
+    "T2": "Operational \u2014 can perform independently",
+    "T3": "Strategic \u2014 can design/teach",
+    "M": "Mastery \u2014 expert/systemic"
+  },
+  "layers": [
+    {
+      "pt_id": "pt01",
+      "series_id": "A",
+      "series_name": "Core Linguistic",
+      "ulct_level": 1,
+      "doc_title": "Core Graphology",
+      "topic": "graphology",
+      "focus": "Punctuation, case, symbols, digital markers",
+      "eligible_axes": [
+        "WHAT"
+      ],
+      "tier_required": "T0",
+      "bloom_min": 1,
+      "domain_applicability": [
+        "all"
+      ],
+      "keywords": [
+        "punctuation",
+        "capitalisation",
+        "capitalization",
+        "symbol",
+        "graphology",
+        "writing",
+        "delimiter",
+        "digital",
+        "marker",
+        "bracket",
+        "shouting",
+        "uppercase",
+        "url",
+        "email",
+        "hashtag"
+      ]
+    },
+    {
+      "pt_id": "pt02",
+      "series_id": "A",
+      "series_name": "Core Linguistic",
+      "ulct_level": 2,
+      "doc_title": "Core Morphology",
+      "topic": "morphology",
+      "focus": "Affixes, roots, compounds, inflections",
+      "eligible_axes": [
+        "WHAT",
+        "HOW"
+      ],
+      "tier_required": "T1",
+      "bloom_min": 1,
+      "domain_applicability": [
+        "all"
+      ],
+      "keywords": [
+        "morphology",
+        "affix",
+        "prefix",
+        "suffix",
+        "root",
+        "inflection",
+        "derivation",
+        "compound",
+        "conjugation",
+        "participle",
+        "plural",
+        "tense",
+        "possessive",
+        "morpheme",
+        "word_form"
+      ]
+    },
+    {
+      "pt_id": "pt03",
+      "series_id": "A",
+      "series_name": "Core Linguistic",
+      "ulct_level": 3,
+      "doc_title": "Core Lexical",
+      "topic": "lexical",
+      "focus": "POS tagging, word classes, frequency bands",
+      "eligible_axes": [
+        "WHAT",
+        "HOW",
+        "WHO"
+      ],
+      "tier_required": "T1",
+      "bloom_min": 2,
+      "domain_applicability": [
+        "all"
+      ],
+      "keywords": [
+        "lexical",
+        "vocabulary",
+        "word_class",
+        "POS",
+        "pronoun",
+        "article",
+        "preposition",
+        "modal",
+        "quantifier",
+        "verb",
+        "noun",
+        "adjective",
+        "adverb",
+        "frequency",
+        "interjection",
+        "tagging"
+      ]
+    },
+    {
+      "pt_id": "pt04",
+      "series_id": "A",
+      "series_name": "Core Linguistic",
+      "ulct_level": 4,
+      "doc_title": "Core Syntax",
+      "topic": "syntax",
+      "focus": "Phrases, clauses, sentence types",
+      "eligible_axes": [
+        "WHAT",
+        "HOW",
+        "WHERE"
+      ],
+      "tier_required": "T1",
+      "bloom_min": 2,
+      "domain_applicability": [
+        "all"
+      ],
+      "keywords": [
+        "syntax",
+        "phrase",
+        "clause",
+        "sentence",
+        "grammar",
+        "noun_phrase",
+        "verb_phrase",
+        "subordinate",
+        "interrogative",
+        "imperative",
+        "NP",
+        "VP",
+        "PP",
+        "grammaticality",
+        "structure"
+      ]
+    },
+    {
+      "pt_id": "pt05",
+      "series_id": "A",
+      "series_name": "Core Linguistic",
+      "ulct_level": 5,
+      "doc_title": "Core Semantics",
+      "topic": "semantics",
+      "focus": "Propositions, truth conditions, inference, thematic roles",
+      "eligible_axes": [
+        "WHAT",
+        "HOW",
+        "WHY"
+      ],
+      "tier_required": "T2",
+      "bloom_min": 3,
+      "domain_applicability": [
+        "all"
+      ],
+      "keywords": [
+        "semantics",
+        "meaning",
+        "proposition",
+        "truth",
+        "inference",
+        "entailment",
+        "thematic_role",
+        "lexical_semantics",
+        "state",
+        "event",
+        "causal",
+        "locative",
+        "volitional",
+        "existential",
+        "presupposition",
+        "polysemy",
+        "synonym",
+        "antonym"
+      ]
+    },
+    {
+      "pt_id": "pt06",
+      "series_id": "A",
+      "series_name": "Core Linguistic",
+      "ulct_level": 6,
+      "doc_title": "Core Pragmatics",
+      "topic": "pragmatics",
+      "focus": "Speech acts, context, intent, Gricean maxims",
+      "eligible_axes": [
+        "WHAT",
+        "HOW",
+        "WHY",
+        "WHO"
+      ],
+      "tier_required": "T2",
+      "bloom_min": 4,
+      "domain_applicability": [
+        "all"
+      ],
+      "keywords": [
+        "pragmatics",
+        "speech_act",
+        "intent",
+        "context",
+        "politeness",
+        "implicature",
+        "Grice",
+        "greeting",
+        "farewell",
+        "affirmation",
+        "negation",
+        "sentiment",
+        "affect",
+        "feedback",
+        "social_act",
+        "confirmation",
+        "question",
+        "register"
+      ]
+    },
+    {
+      "pt_id": "pt07",
+      "series_id": "A",
+      "series_name": "Core Linguistic",
+      "ulct_level": 7,
+      "doc_title": "Core Discourse",
+      "topic": "discourse",
+      "focus": "Coherence, transitions, topic management, cohesion",
+      "eligible_axes": [
+        "WHAT",
+        "HOW",
+        "WHY",
+        "WHO",
+        "WHERE",
+        "WHEN",
+        "WHICH"
+      ],
+      "tier_required": "T2",
+      "bloom_min": 4,
+      "domain_applicability": [
+        "all"
+      ],
+      "keywords": [
+        "discourse",
+        "coherence",
+        "cohesion",
+        "topic",
+        "transition",
+        "anaphora",
+        "ellipsis",
+        "substitution",
+        "conjunction",
+        "sequential",
+        "contrastive",
+        "causal_marker",
+        "pragmatic_marker",
+        "hedging",
+        "narrative",
+        "text",
+        "paragraph"
+      ]
+    },
+    {
+      "pt_id": "pt08",
+      "series_id": "B",
+      "series_name": "Competency",
+      "ulct_level": 3,
+      "doc_title": "Competency Attribution (T0-M)",
+      "topic": "competency_attribution",
+      "focus": "T0-M definitions, observable behaviour",
+      "eligible_axes": [
+        "WHAT",
+        "WHO",
+        "HOW"
+      ],
+      "tier_required": "T1",
+      "bloom_min": 2,
+      "domain_applicability": [
+        "all"
+      ],
+      "keywords": [
+        "attribution",
+        "competency",
+        "T-level",
+        "T0",
+        "T1",
+        "T2",
+        "T3",
+        "mastery",
+        "proficiency",
+        "observable",
+        "behaviour",
+        "assessment",
+        "progression",
+        "skill",
+        "exposure"
+      ]
+    },
+    {
+      "pt_id": "pt08_1",
+      "series_id": "B",
+      "series_name": "Competency",
+      "ulct_level": 3,
+      "doc_title": "Competency Attribution Extended",
+      "topic": "competency_attribution_extended",
+      "focus": "Extended T0-M attribution cases",
+      "eligible_axes": [
+        "WHAT",
+        "HOW"
+      ],
+      "tier_required": "T1",
+      "bloom_min": 2,
+      "domain_applicability": [
+        "all"
+      ],
+      "keywords": [
+        "attribution",
+        "competency",
+        "T-level",
+        "extended",
+        "edge_case",
+        "mastery",
+        "assessment",
+        "skill"
+      ]
+    },
+    {
+      "pt_id": "pt09",
+      "series_id": "B",
+      "series_name": "Competency",
+      "ulct_level": 4,
+      "doc_title": "Competency Weighting",
+      "topic": "competency_weighting",
+      "focus": "Core x2, Business x1.5, Supporting x1",
+      "eligible_axes": [
+        "WHAT",
+        "HOW"
+      ],
+      "tier_required": "T1",
+      "bloom_min": 2,
+      "domain_applicability": [
+        "all"
+      ],
+      "keywords": [
+        "weighting",
+        "competency",
+        "core",
+        "business",
+        "supporting",
+        "weight",
+        "multiplier",
+        "score",
+        "priority",
+        "domain_weight"
+      ]
+    },
+    {
+      "pt_id": "pt10",
+      "series_id": "B",
+      "series_name": "Competency",
+      "ulct_level": 4,
+      "doc_title": "Competency Role Thresholds",
+      "topic": "role_thresholds",
+      "focus": "Basic, Frontline, Technical, Manager, External roles",
+      "eligible_axes": [
+        "WHAT",
+        "WHO",
+        "HOW"
+      ],
+      "tier_required": "T1",
+      "bloom_min": 2,
+      "domain_applicability": [
+        "all"
+      ],
+      "keywords": [
+        "role",
+        "threshold",
+        "frontline",
+        "technical",
+        "manager",
+        "basic",
+        "external",
+        "minimum",
+        "requirement",
+        "position",
+        "responsibility",
+        "sharemilker",
+        "farm_hand"
+      ]
+    },
+    {
+      "pt_id": "pt11",
+      "series_id": "C",
+      "series_name": "Cognitive",
+      "ulct_level": 5,
+      "doc_title": "Cognitive Integration",
+      "topic": "cognitive_integration",
+      "focus": "Cross-domain inference, simultaneous application",
+      "eligible_axes": [
+        "WHAT",
+        "HOW",
+        "WHY"
+      ],
+      "tier_required": "T2",
+      "bloom_min": 3,
+      "domain_applicability": [
+        "all"
+      ],
+      "keywords": [
+        "cognitive",
+        "integration",
+        "cross-domain",
+        "working_memory",
+        "simultaneous",
+        "inference",
+        "coordination",
+        "application",
+        "pressure",
+        "performance",
+        "multi-domain"
+      ]
+    },
+    {
+      "pt_id": "pt12",
+      "series_id": "C",
+      "series_name": "Cognitive",
+      "ulct_level": 5,
+      "doc_title": "Cognitive Attention",
+      "topic": "cognitive_attention",
+      "focus": "Task switching, concurrent threads, context retention",
+      "eligible_axes": [
+        "WHAT",
+        "HOW"
+      ],
+      "tier_required": "T2",
+      "bloom_min": 3,
+      "domain_applicability": [
+        "all"
+      ],
+      "keywords": [
+        "attention",
+        "task_switching",
+        "context",
+        "retention",
+        "concurrent",
+        "focus",
+        "distraction",
+        "working_memory",
+        "cognitive_load",
+        "interrupt",
+        "thread"
+      ]
+    },
+    {
+      "pt_id": "pt13",
+      "series_id": "C",
+      "series_name": "Cognitive",
+      "ulct_level": 5,
+      "doc_title": "Cognitive Noise Tolerance",
+      "topic": "cognitive_noise_tolerance",
+      "focus": "Signal-to-noise, degraded input",
+      "eligible_axes": [
+        "WHAT",
+        "HOW",
+        "WHY"
+      ],
+      "tier_required": "T2",
+      "bloom_min": 3,
+      "domain_applicability": [
+        "all"
+      ],
+      "keywords": [
+        "noise",
+        "tolerance",
+        "signal",
+        "degraded",
+        "distraction",
+        "robustness",
+        "filter",
+        "ambiguity",
+        "incomplete",
+        "partial",
+        "interpretation"
+      ]
+    },
+    {
+      "pt_id": "pt14",
+      "series_id": "C",
+      "series_name": "Cognitive",
+      "ulct_level": 6,
+      "doc_title": "Cognitive Abstraction Gradient",
+      "topic": "cognitive_abstraction",
+      "focus": "Concrete \u2192 Operational \u2192 Strategic \u2192 Systemic",
+      "eligible_axes": [
+        "WHAT",
+        "HOW",
+        "WHY"
+      ],
+      "tier_required": "T2",
+      "bloom_min": 4,
+      "domain_applicability": [
+        "all"
+      ],
+      "keywords": [
+        "abstraction",
+        "concrete",
+        "operational",
+        "strategic",
+        "systemic",
+        "gradient",
+        "level",
+        "complexity",
+        "conceptual",
+        "thinking",
+        "hierarchy",
+        "scaffold"
+      ]
+    },
+    {
+      "pt_id": "pt15",
+      "series_id": "D",
+      "series_name": "Learning",
+      "ulct_level": 2,
+      "doc_title": "Learning Modalities",
+      "topic": "learning_modalities",
+      "focus": "Drill, pattern, rule-based, social, trial/error",
+      "eligible_axes": [
+        "WHAT",
+        "HOW"
+      ],
+      "tier_required": "T0",
+      "bloom_min": 1,
+      "domain_applicability": [
+        "all"
+      ],
+      "keywords": [
+        "learning",
+        "modality",
+        "drill",
+        "pattern",
+        "rule",
+        "trial",
+        "error",
+        "social",
+        "practice",
+        "repetition",
+        "imitation",
+        "instruction",
+        "feedback"
+      ]
+    },
+    {
+      "pt_id": "pt16",
+      "series_id": "D",
+      "series_name": "Learning",
+      "ulct_level": 3,
+      "doc_title": "Learning Velocity",
+      "topic": "learning_velocity",
+      "focus": "Progression time, click moments, T-level advancement",
+      "eligible_axes": [
+        "WHAT",
+        "HOW",
+        "WHEN"
+      ],
+      "tier_required": "T1",
+      "bloom_min": 2,
+      "domain_applicability": [
+        "all"
+      ],
+      "keywords": [
+        "velocity",
+        "progression",
+        "T-level",
+        "advancement",
+        "click",
+        "moment",
+        "time",
+        "rate",
+        "speed",
+        "milestone",
+        "plateau",
+        "mastery_rate"
+      ]
+    },
+    {
+      "pt_id": "pt17",
+      "series_id": "D",
+      "series_name": "Learning",
+      "ulct_level": 3,
+      "doc_title": "Failure Modes",
+      "topic": "failure_modes",
+      "focus": "Characteristic errors and failures by T-level",
+      "eligible_axes": [
+        "WHAT",
+        "HOW",
+        "WHY"
+      ],
+      "tier_required": "T1",
+      "bloom_min": 2,
+      "domain_applicability": [
+        "all"
+      ],
+      "keywords": [
+        "failure",
+        "error",
+        "characteristic",
+        "T-level",
+        "mode",
+        "mistake",
+        "diagnosis",
+        "pattern",
+        "intervention",
+        "remediation",
+        "misconception"
+      ]
+    },
+    {
+      "pt_id": "pt18",
+      "series_id": "E",
+      "series_name": "Risk",
+      "ulct_level": 4,
+      "doc_title": "Risk Critical Control Points",
+      "topic": "risk_critical_control",
+      "focus": "Must-not-fail items per role",
+      "eligible_axes": [
+        "WHAT",
+        "HOW",
+        "WHY"
+      ],
+      "tier_required": "T2",
+      "bloom_min": 3,
+      "domain_applicability": [
+        "all"
+      ],
+      "keywords": [
+        "risk",
+        "critical",
+        "control",
+        "must-not-fail",
+        "compliance",
+        "audit",
+        "hazard",
+        "threshold",
+        "gate",
+        "violation",
+        "mandatory",
+        "safety"
+      ]
+    },
+    {
+      "pt_id": "pt19",
+      "series_id": "E",
+      "series_name": "Risk",
+      "ulct_level": 5,
+      "doc_title": "Risk Entropy Resistance",
+      "topic": "entropy_resistance",
+      "focus": "Cascade vulnerability, system collapse prevention",
+      "eligible_axes": [
+        "WHAT",
+        "HOW",
+        "WHY",
+        "WHICH"
+      ],
+      "tier_required": "T2",
+      "bloom_min": 4,
+      "domain_applicability": [
+        "all"
+      ],
+      "keywords": [
+        "entropy",
+        "risk",
+        "cascade",
+        "vulnerability",
+        "collapse",
+        "resistance",
+        "system",
+        "prevention",
+        "stability",
+        "fragility",
+        "resilience",
+        "disorder"
+      ]
+    },
+    {
+      "pt_id": "pt20",
+      "series_id": "F",
+      "series_name": "Domains",
+      "ulct_level": 4,
+      "doc_title": "Domain Academic",
+      "topic": "domain_academic",
+      "focus": "Methodology, evidence, hypothesis, validation",
+      "eligible_axes": [
+        "WHAT",
+        "HOW",
+        "WHY"
+      ],
+      "tier_required": "T2",
+      "bloom_min": 3,
+      "domain_applicability": [
+        "academic",
+        "science",
+        "medical",
+        "engineering",
+        "philosophy"
+      ],
+      "keywords": [
+        "academic",
+        "methodology",
+        "evidence",
+        "hypothesis",
+        "validation",
+        "scholarly",
+        "research",
+        "epistemic",
+        "empirical",
+        "experiment",
+        "citation",
+        "peer_review",
+        "theory",
+        "analysis",
+        "data"
+      ]
+    },
+    {
+      "pt_id": "pt21",
+      "series_id": "F",
+      "series_name": "Domains",
+      "ulct_level": 4,
+      "doc_title": "Domain Technical",
+      "topic": "domain_technical",
+      "focus": "Hardware, software, networking, infrastructure",
+      "eligible_axes": [
+        "WHAT",
+        "HOW",
+        "WHERE"
+      ],
+      "tier_required": "T1",
+      "bloom_min": 2,
+      "domain_applicability": [
+        "engineering",
+        "technical",
+        "computer_science",
+        "it"
+      ],
+      "keywords": [
+        "technical",
+        "hardware",
+        "software",
+        "networking",
+        "infrastructure",
+        "system",
+        "protocol",
+        "interface",
+        "architecture",
+        "debug",
+        "deployment",
+        "configuration",
+        "server",
+        "database",
+        "API"
+      ]
+    },
+    {
+      "pt_id": "pt22",
+      "series_id": "F",
+      "series_name": "Domains",
+      "ulct_level": 2,
+      "doc_title": "Domain Informal Slang",
+      "topic": "domain_informal_slang",
+      "focus": "Contractions, slang, modern expressions, gate system",
+      "eligible_axes": [
+        "WHAT",
+        "HOW"
+      ],
+      "tier_required": "T0",
+      "bloom_min": 1,
+      "domain_applicability": [
+        "all"
+      ],
+      "keywords": [
+        "informal",
+        "slang",
+        "contraction",
+        "colloquial",
+        "casual",
+        "gate",
+        "R-gate",
+        "Y-gate",
+        "profanity",
+        "expression",
+        "vernacular",
+        "modern",
+        "youth",
+        "filter"
+      ]
+    },
+    {
+      "pt_id": "pt23",
+      "series_id": "F",
+      "series_name": "Domains",
+      "ulct_level": 4,
+      "doc_title": "Domain Idiomatic",
+      "topic": "domain_idiomatic",
+      "focus": "Non-literal, culturally embedded expressions",
+      "eligible_axes": [
+        "WHAT",
+        "HOW",
+        "WHY"
+      ],
+      "tier_required": "T2",
+      "bloom_min": 3,
+      "domain_applicability": [
+        "all"
+      ],
+      "keywords": [
+        "idiomatic",
+        "non-literal",
+        "cultural",
+        "expression",
+        "figurative",
+        "phrase",
+        "metaphor",
+        "proverb",
+        "fixed_expression",
+        "collocation",
+        "idiom",
+        "meaning"
+      ]
+    },
+    {
+      "pt_id": "pt24",
+      "series_id": "F",
+      "series_name": "Domains",
+      "ulct_level": 3,
+      "doc_title": "Domain Dairy Farming",
+      "topic": "domain_dairy_farming",
+      "focus": "Pasture, animal health, feeding, milking, compliance, genetics, business",
+      "eligible_axes": [
+        "WHAT",
+        "HOW",
+        "WHERE",
+        "WHEN",
+        "WHO"
+      ],
+      "tier_required": "T1",
+      "bloom_min": 2,
+      "domain_applicability": [
+        "dairy",
+        "agriculture",
+        "farming"
+      ],
+      "keywords": [
+        "dairy",
+        "farming",
+        "pasture",
+        "animal_health",
+        "milking",
+        "feed",
+        "compliance",
+        "genetics",
+        "business",
+        "cow",
+        "NZ",
+        "NZDCF",
+        "mastitis",
+        "calving",
+        "shed",
+        "effluent",
+        "NAIT",
+        "BW",
+        "grazing",
+        "rotation"
+      ]
+    },
+    {
+      "pt_id": "pt25",
+      "series_id": "F",
+      "series_name": "Domains",
+      "ulct_level": 4,
+      "doc_title": "Domain Engineering",
+      "topic": "domain_engineering",
+      "focus": "Mechanical, civil, electrical, procedural language",
+      "eligible_axes": [
+        "WHAT",
+        "HOW",
+        "WHERE",
+        "WHY"
+      ],
+      "tier_required": "T1",
+      "bloom_min": 2,
+      "domain_applicability": [
+        "engineering",
+        "mechanical",
+        "civil",
+        "electrical",
+        "construction"
+      ],
+      "keywords": [
+        "engineering",
+        "mechanical",
+        "civil",
+        "electrical",
+        "procedural",
+        "design",
+        "specification",
+        "construction",
+        "material",
+        "load",
+        "circuit",
+        "structure",
+        "tolerance",
+        "process",
+        "maintenance"
+      ]
+    },
+    {
+      "pt_id": "pt26",
+      "series_id": "G",
+      "series_name": "Entity Extraction",
+      "ulct_level": 2,
+      "doc_title": "Entity Temporal",
+      "topic": "entity_temporal",
+      "focus": "Time, date, duration, frequency",
+      "eligible_axes": [
+        "WHAT",
+        "WHEN"
+      ],
+      "tier_required": "T1",
+      "bloom_min": 1,
+      "domain_applicability": [
+        "all"
+      ],
+      "keywords": [
+        "temporal",
+        "time",
+        "date",
+        "duration",
+        "frequency",
+        "schedule",
+        "period",
+        "interval",
+        "timestamp",
+        "year",
+        "month",
+        "day",
+        "before",
+        "after",
+        "during",
+        "since",
+        "until"
+      ]
+    },
+    {
+      "pt_id": "pt27",
+      "series_id": "G",
+      "series_name": "Entity Extraction",
+      "ulct_level": 2,
+      "doc_title": "Entity Numerical",
+      "topic": "entity_numerical",
+      "focus": "Currency, percentage, measurements, quantities",
+      "eligible_axes": [
+        "WHAT",
+        "HOW"
+      ],
+      "tier_required": "T1",
+      "bloom_min": 1,
+      "domain_applicability": [
+        "all"
+      ],
+      "keywords": [
+        "numerical",
+        "currency",
+        "percentage",
+        "measurement",
+        "quantity",
+        "units",
+        "number",
+        "decimal",
+        "fraction",
+        "ratio",
+        "count",
+        "metric",
+        "imperial",
+        "value",
+        "magnitude"
+      ]
+    },
+    {
+      "pt_id": "pt28",
+      "series_id": "G",
+      "series_name": "Entity Extraction",
+      "ulct_level": 3,
+      "doc_title": "Entity Properties",
+      "topic": "entity_properties",
+      "focus": "Material, weight, cost, origin, magnitude, environment",
+      "eligible_axes": [
+        "WHAT",
+        "HOW",
+        "WHERE"
+      ],
+      "tier_required": "T1",
+      "bloom_min": 2,
+      "domain_applicability": [
+        "all"
+      ],
+      "keywords": [
+        "property",
+        "material",
+        "weight",
+        "cost",
+        "origin",
+        "magnitude",
+        "environment",
+        "attribute",
+        "characteristic",
+        "descriptor",
+        "physical",
+        "chemical",
+        "biological"
+      ]
+    },
+    {
+      "pt_id": "pt29",
+      "series_id": "G",
+      "series_name": "Entity Extraction",
+      "ulct_level": 3,
+      "doc_title": "Entity Register",
+      "topic": "entity_register",
+      "focus": "Formal, neutral, informal, slang, technical register",
+      "eligible_axes": [
+        "WHAT",
+        "HOW",
+        "WHO"
+      ],
+      "tier_required": "T1",
+      "bloom_min": 2,
+      "domain_applicability": [
+        "all"
+      ],
+      "keywords": [
+        "register",
+        "formal",
+        "neutral",
+        "informal",
+        "slang",
+        "technical",
+        "tone",
+        "formality",
+        "style",
+        "voice",
+        "professional",
+        "colloquial",
+        "academic"
+      ]
+    },
+    {
+      "pt_id": "pt30",
+      "series_id": "H",
+      "series_name": "ML and Grading",
+      "ulct_level": 6,
+      "doc_title": "ML Grading Schema",
+      "topic": "ml_grading_schema",
+      "focus": "Feature vectors, weight matrices, parsable output, XAI",
+      "eligible_axes": [
+        "WHAT",
+        "HOW",
+        "WHY"
+      ],
+      "tier_required": "T3",
+      "bloom_min": 5,
+      "domain_applicability": [
+        "all"
+      ],
+      "keywords": [
+        "ML",
+        "machine_learning",
+        "grading",
+        "feature_vector",
+        "weight_matrix",
+        "parsable",
+        "scoring",
+        "XAI",
+        "explainable",
+        "proficiency",
+        "automated",
+        "compliance_monitor",
+        "training_platform"
+      ]
+    },
+    {
+      "pt_id": "pt31",
+      "series_id": "H",
+      "series_name": "ML and Grading",
+      "ulct_level": 1,
+      "doc_title": "Appendix Regex Master",
+      "topic": "regex_master",
+      "focus": "Complete regex pattern archive from master_regex.json",
+      "eligible_axes": [
+        "WHAT"
+      ],
+      "tier_required": "T0",
+      "bloom_min": 1,
+      "domain_applicability": [
+        "all"
+      ],
+      "keywords": [
+        "regex",
+        "pattern",
+        "master",
+        "archive",
+        "rule",
+        "match",
+        "expression",
+        "regular_expression",
+        "syntax_pattern",
+        "token"
+      ]
+    }
+  ]
+}

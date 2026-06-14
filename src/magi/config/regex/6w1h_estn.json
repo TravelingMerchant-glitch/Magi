@@ -1,0 +1,387 @@
+{
+  "domain": "ephemeral_semantic_temporal_narrative",
+  "version": "1.0",
+  "description": "Combined domain covering temporary states (ephemeral), meaning and reference (semantic), time and aspect (temporal), and story structure (narrative). Maps to 6W1H interrogatives When, Why, How, What, with secondary support from Where, Which, Who.",
+  "hexagon_position": ["when", "why", "how", "what"],
+  "subdomains": [
+    {
+      "name": "ephemeral",
+      "description": "Transient states, conditions, emotions, and temporary properties",
+      "primary_interrogatives": ["how", "what"],
+      "secondary_interrogatives": ["when", "why"],
+      "enumeration_parameters": ["list", "priority"],
+      "step_lengths": {
+        "short": {
+          "items": "2-3",
+          "example_question": "How do you feel?",
+          "example_answer": "Tired, hungry, happy."
+        },
+        "medium": {
+          "items": "4-6",
+          "example_question": "What are today's conditions?",
+          "example_answer": "Cloudy, windy, humid, cool, calm."
+        },
+        "long": {
+          "items": "7+",
+          "example_question": "What all possible moods?",
+          "example_answer": "Elated, calm, anxious, bored, excited, sleepy, irritable, peaceful, hopeful, melancholic."
+        }
+      },
+      "temporal_bounds": "Typically short duration: minutes to days, not permanent traits.",
+      "dimensional_behavior": "0D = single state; 1D = state sequence; nD = state network with triggers and consequences."
+    },
+    {
+      "name": "semantic",
+      "description": "Meaning, reference, truth conditions, sense relations, lexical fields",
+      "primary_interrogatives": ["what", "which", "why"],
+      "secondary_interrogatives": ["how", "where"],
+      "enumeration_parameters": ["classification", "comparison"],
+      "step_lengths": {
+        "short": {
+          "items": "2-3",
+          "example_question": "What does 'run' mean?",
+          "example_answer": "Move quickly, operate, manage, flow."
+        },
+        "medium": {
+          "items": "4-6",
+          "example_question": "Which senses of 'bank'?",
+          "example_answer": "River side, financial institution, to tilt, to deposit, to rely upon, row of elevators."
+        },
+        "long": {
+          "items": "7+",
+          "example_question": "What all hyponyms of 'color'?",
+          "example_answer": "Red, orange, yellow, green, blue, indigo, violet, black, white, gray, brown, pink, purple, turquoise, magenta."
+        }
+      },
+      "relations": ["synonymy", "antonymy", "hyponymy", "meronymy", "homonymy", "polysemy"],
+      "dimensional_behavior": "0D = word sense; 1D = sense chains; nD = semantic network/ontology."
+    },
+    {
+      "name": "temporal",
+      "description": "Time reference, tense, aspect, duration, frequency, sequence",
+      "primary_interrogatives": ["when", "how_long", "how_often"],
+      "secondary_interrogatives": ["what", "why", "where"],
+      "enumeration_parameters": ["sequence", "cause_effect"],
+      "step_lengths": {
+        "short": {
+          "items": "2-3",
+          "example_question": "When does it start?",
+          "example_answer": "Morning, noon, night."
+        },
+        "medium": {
+          "items": "4-6",
+          "example_question": "When are the seasons?",
+          "example_answer": "Spring, summer, autumn, winter."
+        },
+        "long": {
+          "items": "7+",
+          "example_question": "When are all the milestones?",
+          "example_answer": "Day 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 through completion."
+        }
+      },
+      "aspect_types": ["perfective", "imperfective", "progressive", "habitual", "perfect"],
+      "temporal_relations": ["before", "after", "during", "simultaneous", "until", "since"],
+      "dimensional_behavior": "0D = time point; 1D = timeline; nD = branching timelines (parallel, contingent, alternative)."
+    },
+    {
+      "name": "narrative",
+      "description": "Story structure, plot arcs, event sequences, causal chains, discourse",
+      "primary_interrogatives": ["why", "how", "what", "when"],
+      "secondary_interrogatives": ["who", "where", "which"],
+      "enumeration_parameters": ["sequence", "problem_solution", "cause_effect"],
+      "step_lengths": {
+        "short": {
+          "items": "2-3",
+          "example_question": "What happened? Then what?",
+          "example_answer": "Hero left. Villain followed."
+        },
+        "medium": {
+          "items": "4-6",
+          "example_question": "How did the story unfold?",
+          "example_answer": "Exposition, rising action, climax, falling action, resolution, denouement."
+        },
+        "long": {
+          "items": "7+",
+          "example_question": "Why did each event occur?",
+          "example_answer": "Because X, then Y, then Z, then A, then B, then C, finally D."
+        }
+      },
+      "narrative_arcs": ["linear", "circular", "in_medias_res", "parallel", "frame_story", "episodic"],
+      "dimensional_behavior": "0D = single event; 1D = chronological sequence; nD = causal network with flashbacks, branching choices, multiple perspectives."
+    }
+  ],
+  "primary_interrogatives_by_subdomain": [
+    {
+      "interrogative": "when",
+      "arity": 1,
+      "dimension": "1D",
+      "enumeration_parameters": ["sequence", "cause_effect"],
+      "subdomains_served": ["temporal", "narrative"],
+      "step_lengths": {
+        "short": {
+          "items": "2-3",
+          "example_question": "When did it happen?",
+          "example_answer": "Morning, afternoon, evening."
+        },
+        "medium": {
+          "items": "4-6",
+          "example_question": "When were the key moments?",
+          "example_answer": "At dawn, midday, dusk, midnight, dawn again."
+        },
+        "long": {
+          "items": "7+",
+          "example_question": "When along the timeline?",
+          "example_answer": "Year 1, 2, 3, 4, 5, 6, 7, 8, 9, 10."
+        }
+      }
+    },
+    {
+      "interrogative": "why",
+      "arity": "n",
+      "dimension": "nD",
+      "enumeration_parameters": ["cause_effect", "problem_solution"],
+      "subdomains_served": ["semantic", "narrative", "ephemeral"],
+      "step_lengths": {
+        "short": {
+          "items": "2-3",
+          "example_question": "Why did it fail?",
+          "example_answer": "Funding, management, timing."
+        },
+        "medium": {
+          "items": "4-6",
+          "example_question": "Why choose this method?",
+          "example_answer": "Efficiency, cost, speed, safety, simplicity, scalability."
+        },
+        "long": {
+          "items": "7+",
+          "example_question": "Why all causes in chain?",
+          "example_answer": "Primary: X; secondary: Y; tertiary: Z; quaternary: A; quinary: B; etc."
+        }
+      }
+    },
+    {
+      "interrogative": "how",
+      "arity": 1,
+      "dimension": "1D",
+      "enumeration_parameters": ["list", "sequence", "problem_solution"],
+      "subdomains_served": ["ephemeral", "narrative", "temporal"],
+      "step_lengths": {
+        "short": {
+          "items": "2-3",
+          "example_question": "How are you?",
+          "example_answer": "Tired, hungry."
+        },
+        "medium": {
+          "items": "4-6",
+          "example_question": "How to solve the problem?",
+          "example_answer": "First identify, second analyze, third plan, fourth execute, fifth review."
+        },
+        "long": {
+          "items": "7+",
+          "example_question": "How does the story progress?",
+          "example_answer": "Step 1 through 20 of the hero's journey."
+        }
+      }
+    },
+    {
+      "interrogative": "what",
+      "arity": 0,
+      "dimension": "0D",
+      "enumeration_parameters": ["list", "classification"],
+      "subdomains_served": ["ephemeral", "semantic", "narrative"],
+      "step_lengths": {
+        "short": {
+          "items": "2-3",
+          "example_question": "What is the state?",
+          "example_answer": "Hot, cold, wet."
+        },
+        "medium": {
+          "items": "4-6",
+          "example_question": "What are the meanings?",
+          "example_answer": "Denotation, connotation, implication, presupposition, entailment, implicature."
+        },
+        "long": {
+          "items": "7+",
+          "example_question": "What all events?",
+          "example_answer": "Event 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 of the narrative."
+        }
+      }
+    }
+  ],
+  "secondary_interrogatives": [
+    {
+      "interrogative": "where",
+      "arity": 1,
+      "dimension": "1D",
+      "role": "narrative_setting",
+      "example": "Where does scene take place? Forest, castle, river, mountain."
+    },
+    {
+      "interrogative": "which",
+      "arity": "n",
+      "dimension": "nD",
+      "role": "semantic_selection",
+      "example": "Which sense of ambiguous word? Literal, metaphorical, technical."
+    },
+    {
+      "interrogative": "who",
+      "arity": 0,
+      "dimension": "0D",
+      "role": "narrative_agent",
+      "example": "Who acts? Protagonist, antagonist, mentor, trickster, ally."
+    }
+  ],
+  "sequence_types_across_subdomains": [
+    {
+      "type": "temporal_chain",
+      "description": "Sequential ordering in time",
+      "enumeration_parameter": "sequence",
+      "subdomains": ["temporal", "narrative"],
+      "step_lengths": {
+        "short": {
+          "steps": 2,
+          "interrogative_chain": ["when", "when"],
+          "example": "First dawn, then dusk."
+        },
+        "medium": {
+          "steps": 4,
+          "interrogative_chain": ["when", "what", "when", "what"],
+          "example": "Morning: rain; noon: sun; evening: wind; night: calm."
+        },
+        "long": {
+          "steps": 6,
+          "interrogative_chain": ["when", "where", "what", "how", "why", "when"],
+          "example": "At dawn in village, event occurred suddenly because X, then by dusk..."
+        }
+      }
+    },
+    {
+      "type": "causal_narrative",
+      "description": "Cause-effect story structure",
+      "enumeration_parameter": "cause_effect",
+      "subdomains": ["narrative", "semantic"],
+      "step_lengths": {
+        "short": {
+          "steps": 2,
+          "interrogative_chain": ["why", "what"],
+          "example": "Why flood? Heavy rain caused it."
+        },
+        "medium": {
+          "steps": 4,
+          "interrogative_chain": ["why", "how", "when", "what"],
+          "example": "Why collapse? How? When? What result? Due to weak foundation, slowly over years, final failure."
+        },
+        "long": {
+          "steps": 6,
+          "interrogative_chain": ["who", "why", "how", "where", "when", "what"],
+          "example": "Who acted? Why? How? Where? When? What happened? Full causal narrative chain."
+        }
+      }
+    },
+    {
+      "type": "state_sequence",
+      "description": "Changing ephemeral states over time",
+      "enumeration_parameter": "list",
+      "subdomains": ["ephemeral", "temporal"],
+      "step_lengths": {
+        "short": {
+          "steps": 2,
+          "interrogative_chain": ["how", "how"],
+          "example": "Morning tired → afternoon energetic."
+        },
+        "medium": {
+          "steps": 4,
+          "interrogative_chain": ["how", "when", "how", "why"],
+          "example": "Happy at dawn, sad by noon because news, anxious by dusk."
+        },
+        "long": {
+          "steps": 7,
+          "interrogative_chain": ["what", "how", "when", "what", "how", "where", "why"],
+          "example": "Full emotional arc across 7 scenes."
+        }
+      }
+    }
+  ],
+  "dimensional_expansion_across_subdomains": {
+    "0D_structures": [
+      "single ephemeral state (hungry)",
+      "single word sense (bank = river side)",
+      "single time point (3:00 PM)",
+      "single narrative event (the door opened)"
+    ],
+    "1D_structures": [
+      "state sequence (tired → rested → energetic)",
+      "sense chain (literal → metaphorical → technical)",
+      "timeline (past → present → future)",
+      "event chain (cause → effect)"
+    ],
+    "nD_structures": [
+      "ephemeral state network (triggers, consequences, counterfactuals)",
+      "semantic ontology (hypernyms, hyponyms, meronyms, antonyms)",
+      "branching temporal lines (parallel timelines, contingencies)",
+      "narrative causal graph (multiple plot threads, flashbacks, foreshadowing)"
+    ],
+    "expansion_rule": "Short enumerations (2-3 items) produce 0D-1D. Medium enumerations (4-6 items) produce 1D-2D. Long enumerations (7+ items) and recursion produce nD structures."
+  },
+  "recursion_example": {
+    "description": "Narrative causal loop: answering one interrogative triggers re-entry into the hexagon.",
+    "loop": [
+      { "step": 1, "interrogative": "why", "question": "Why did the hero leave?", "answer": "Because the villain attacked." },
+      { "step": 2, "interrogative": "how", "question": "How did the villain attack?", "answer": "First with fire, then with ice." },
+      { "step": 3, "interrogative": "where", "question": "Where did the attack happen?", "answer": "In the forest at the old bridge." },
+      { "step": 4, "interrogative": "when", "question": "When did the attack happen?", "answer": "At midnight during the storm." },
+      { "step": 5, "interrogative": "what", "question": "What was the result?", "answer": "The bridge collapsed." },
+      { "step": 6, "interrogative": "why", "question": "Why did the bridge collapse?", "answer": "Because it was old and weak. (loop back to why)" }
+    ],
+    "dimensional_result": "nD causal network with recursion depth of 6+"
+  },
+  "enumeration_examples": [
+    {
+      "subdomain": "ephemeral",
+      "length": "short",
+      "interrogatives": ["how", "how"],
+      "english": "How do you feel? Tired, hungry.",
+      "dimension": "0D"
+    },
+    {
+      "subdomain": "semantic",
+      "length": "medium",
+      "interrogatives": ["what", "which", "how"],
+      "english": "What does 'bright' mean? Which context? How used? Light, shining, intelligent, vivid, promising, cheerful.",
+      "dimension": "1D"
+    },
+    {
+      "subdomain": "temporal",
+      "length": "medium",
+      "interrogatives": ["when", "what", "when"],
+      "english": "When spring? Then summer? Then autumn? Then winter? Seasonal cycle.",
+      "dimension": "1D"
+    },
+    {
+      "subdomain": "narrative",
+      "length": "long",
+      "interrogatives": ["why", "how", "where", "when", "what", "who", "which"],
+      "english": "Why the war began? How it spread? Where battles fought? When turning points? What consequences? Who acted? Which side won? Full 12-step causal narrative.",
+      "dimension": "nD"
+    }
+  ],
+  "connects_to": [
+    {
+      "domain": "adjective",
+      "relation": "Ephemeral subdomain directly uses adjectives (hungry, tired, happy). Semantic subdomain defines adjective meaning classes. Narrative uses adjective sequences for scene description."
+    },
+    {
+      "domain": "grammatical",
+      "relation": "Temporal subdomain uses tense (grammatical) to encode time. Narrative uses grammatical aspect (progressive, perfect) for event structure. Ephemeral states use grammatical copula (is, seems, becomes)."
+    }
+  ],
+  "citations": [
+    "Labov, W. (1972). Language in the Inner City: Studies in the Black English Vernacular. (Narrative structure)",
+    "Cruse, D. A. (1986). Lexical Semantics. (Semantic relations)",
+    "Comrie, B. (1985). Tense. (Temporal reference)",
+    "Reichenbach, H. (1947). Elements of Symbolic Logic. (Tense logic)",
+    "Bruner, J. (1991). The Narrative Construction of Reality. (Narrative psychology)",
+    "Lyons, J. (1977). Semantics. (Meaning and reference)",
+    "Vendler, Z. (1967). Linguistics in Philosophy. (Ephemeral vs permanent predicates)"
+  ]
+}

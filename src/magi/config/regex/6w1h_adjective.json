@@ -1,0 +1,246 @@
+{
+  "domain": "adjective",
+  "version": "1.0",
+  "description": "Adjective domain: answers describing nouns (what kind, which one, how many). Maps to 6W1H interrogatives What, Which, How, with secondary support from Who, Where, When.",
+  "hexagon_position": ["what", "which", "how"],
+  "primary_interrogatives": [
+    {
+      "interrogative": "what",
+      "arity": 0,
+      "dimension": "0D",
+      "enumeration_parameters": ["list", "classification"],
+      "step_lengths": {
+        "short": {
+          "items": "2-3",
+          "example_question": "What colors?",
+          "example_answer": "Red, blue, green."
+        },
+        "medium": {
+          "items": "4-6",
+          "example_question": "What materials?",
+          "example_answer": "Wood, metal, plastic, glass, rubber, fabric."
+        },
+        "long": {
+          "items": "7+",
+          "example_question": "What all properties?",
+          "example_answer": "Color, size, weight, texture, temperature, age, origin, condition, shape."
+        }
+      }
+    },
+    {
+      "interrogative": "which",
+      "arity": "n",
+      "dimension": "nD",
+      "enumeration_parameters": ["selection", "comparison", "list"],
+      "step_lengths": {
+        "short": {
+          "items": "2-3",
+          "example_question": "Which option?",
+          "example_answer": "A, B, or C."
+        },
+        "medium": {
+          "items": "4-6",
+          "example_question": "Which color from palette?",
+          "example_answer": "Red, green, blue, yellow, orange, purple."
+        },
+        "long": {
+          "items": "7+",
+          "example_question": "Which candidate?",
+          "example_answer": "Ranked 1 through 50 by score."
+        }
+      }
+    },
+    {
+      "interrogative": "how",
+      "arity": 1,
+      "dimension": "1D",
+      "enumeration_parameters": ["priority", "list"],
+      "subtype": "how_many",
+      "step_lengths": {
+        "short": {
+          "items": "2-3",
+          "example_question": "How many apples?",
+          "example_answer": "Two, three, four."
+        },
+        "medium": {
+          "items": "4-6",
+          "example_question": "How many participants?",
+          "example_answer": "Ten, twenty, thirty, forty, fifty."
+        },
+        "long": {
+          "items": "7+",
+          "example_question": "How many stars?",
+          "example_answer": "One hundred, two hundred, up to one thousand."
+        }
+      }
+    }
+  ],
+  "secondary_interrogatives": [
+    {
+      "interrogative": "who",
+      "arity": 0,
+      "dimension": "0D",
+      "role": "possessive_owner",
+      "example": "Whose car? Maria's broken scooter."
+    },
+    {
+      "interrogative": "where",
+      "arity": 1,
+      "dimension": "1D",
+      "role": "origin_location",
+      "example": "Where made? Italian leather."
+    },
+    {
+      "interrogative": "when",
+      "arity": 1,
+      "dimension": "1D",
+      "role": "age_temporal",
+      "example": "When built? Victorian house."
+    }
+  ],
+  "adjective_sequence_types": [
+    {
+      "type": "attributive",
+      "description": "Adjective directly modifies noun (before noun in English)",
+      "enumeration_parameter": "list",
+      "step_lengths": {
+        "short": {
+          "steps": 1,
+          "interrogative_chain": ["what"],
+          "example": "What color? → Red apple"
+        },
+        "medium": {
+          "steps": 2,
+          "interrogative_chain": ["what", "which"],
+          "example": "What object? Which property? → Old wooden table"
+        },
+        "long": {
+          "steps": 3,
+          "interrogative_chain": ["who", "what", "which"],
+          "example": "Whose? What make? Which condition? → Maria's broken Italian scooter"
+        }
+      }
+    },
+    {
+      "type": "predicative",
+      "description": "Adjective follows copula (is, seems, becomes)",
+      "enumeration_parameter": "priority",
+      "step_lengths": {
+        "short": {
+          "steps": 1,
+          "interrogative_chain": ["how"],
+          "example": "How is weather? → Cold"
+        },
+        "medium": {
+          "steps": 2,
+          "interrogative_chain": ["what", "how"],
+          "example": "What material? How feels? → Fabric is soft"
+        },
+        "long": {
+          "steps": 3,
+          "interrogative_chain": ["who", "what", "how"],
+          "example": "Who? What mood? How seems? → She appears anxious"
+        }
+      }
+    },
+    {
+      "type": "comparative",
+      "description": "Compares two or more entities (-er, more, less, as...as)",
+      "enumeration_parameter": "comparison",
+      "step_lengths": {
+        "short": {
+          "steps": 2,
+          "interrogative_chain": ["which", "which"],
+          "example": "Which A vs which B? → Taller"
+        },
+        "medium": {
+          "steps": 3,
+          "interrogative_chain": ["what", "which", "how"],
+          "example": "What dimension? Which items? How difference? → 5cm longer"
+        },
+        "long": {
+          "steps": 4,
+          "interrogative_chain": ["where", "what", "which", "how"],
+          "example": "Where? What metric? Which samples? How far? → 3° colder in Boston than New York"
+        }
+      }
+    },
+    {
+      "type": "superlative",
+      "description": "Extreme degree within set (-est, most, least)",
+      "enumeration_parameter": "priority",
+      "step_lengths": {
+        "short": {
+          "steps": 2,
+          "interrogative_chain": ["which", "what"],
+          "example": "Which group? What extreme? → Tallest in class"
+        },
+        "medium": {
+          "steps": 3,
+          "interrogative_chain": ["where", "which", "what"],
+          "example": "Where? Which mountains? What highest? → Mount Everest highest peak"
+        },
+        "long": {
+          "steps": 4,
+          "interrogative_chain": ["when", "where", "which", "how"],
+          "example": "When? Where? Which category? How extreme? → In 2023, in Antarctica, lowest ever: -98°C"
+        }
+      }
+    }
+  ],
+  "dimensional_expansion_within_adjective": {
+    "0D_adjectives": [
+      "primary colors (red, blue, green)",
+      "binary states (dead, alive, present, absent)",
+      "absolute qualities (perfect, unique, infinite)"
+    ],
+    "1D_adjectives": [
+      "scalar gradable (hot→cold, long→short, fast→slow)",
+      "comparative forms (taller, faster, more beautiful)",
+      "adverbs of degree (very tall, quite warm, extremely loud)"
+    ],
+    "nD_adjectives": [
+      "relational (urban, solar, national, electric)",
+      "participial (broken, painted, running, excited)",
+      "compound (well-known, ice-cold, blue-green, world-famous)",
+      "superlative requiring set context (best in category, least likely candidate)"
+    ],
+    "expansion_rule": "Short enumerations (2-3 items) stay at 0D-1D. Medium enumerations (4-6 items) expand to 2D. Long enumerations (7+ items) reach nD (field of all possible adjectives)."
+  },
+  "enumeration_examples": [
+    {
+      "length": "short",
+      "interrogatives": ["what", "what", "what"],
+      "english": "What colors? Red, blue, green.",
+      "dimension": "0D"
+    },
+    {
+      "length": "medium",
+      "interrogatives": ["what", "which", "how"],
+      "english": "What fruit? Which ripeness? How soft? A perfectly ripe mango.",
+      "dimension": "1D"
+    },
+    {
+      "length": "long",
+      "interrogatives": ["who", "what", "where", "when", "which", "how"],
+      "english": "Whose? What object? Where made? When built? Which style? How preserved? Maria's 1920s, Italian, Art Deco, restored, mahogany armoire.",
+      "dimension": "nD"
+    }
+  ],
+  "connects_to": [
+    {
+      "domain": "grammatical",
+      "relation": "Adjective forms input to comparative/superlative morphology (-er, -est) and degree modification (very, quite, too)."
+    },
+    {
+      "domain": "ephemeral_semantic_temporal_narrative",
+      "relation": "Ephemeral adjectives (hungry, tired, happy) encode temporary states; semantic adjectives encode meaning classes; narrative uses adjective sequences for scene description."
+    }
+  ],
+  "citations": [
+    "Dixon, R.M.W. (2004). Adjective classes in typological perspective.",
+    "Quirk et al. (1985). A Comprehensive Grammar of the English Language. Ch. 7 (Adjectives).",
+    "Kennedy, C. (1999). Projecting the Adjective: The Syntax and Semantics of Gradability.",
+    "Cinque, G. (2010). The Syntax of Adjectives: A Comparative Study."
+  ]
+}

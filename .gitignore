@@ -1,0 +1,47 @@
+# Checkpoints & model weights
+output/checkpoints/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+
+# Generated training data (large — rebuild with tag_qa_datasets.py)
+data/6w1h_train.jsonl
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.eggs/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Logs & runtime
+output/logs/*.log
+output/logs/*.jsonl
+output/logs/*.json
+output/journal/
+
+# Legacy origin (large, not needed for training)
+origin/
+
+# Ruff
+.ruff_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Colab CLI state
+~/.config/colab-cli/
+
+# Notebook outputs
+*.ipynb_checkpoints/

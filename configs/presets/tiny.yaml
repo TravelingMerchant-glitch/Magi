@@ -1,0 +1,73 @@
+# Magi Model Preset: tiny
+# Minimal configuration for fast iteration and testing (~18M params).
+
+# Model architecture
+model:
+  model_type: "hum_gpt"
+  vocab_size: 2048
+  hidden_size: 256
+  num_hidden_layers: 4
+  num_attention_heads: 8
+  intermediate_size: 1024
+  hidden_act: "gelu"
+  max_position_embeddings: 512
+  layer_norm_eps: 1.0e-5
+  initializer_range: 0.02
+  use_cache: true
+
+# MoE configuration
+moe:
+  num_compartments: 8
+  moe_router_top_k: 2
+  moe_aux_loss_coef: 0.01
+  # Compartments active at start (curriculum level 0)
+  active_compartments: ["brainstem", "occipital", "thalamus"]
+
+# Taxonomy
+taxonomy:
+  num_taxonomy_nodes: 435
+  taxonomy_node_dim: 10000
+  top_k_nodes: 32
+
+# Trust gating
+trust:
+  trust_threshold_green: 0.65
+  trust_threshold_yellow: 0.35
+  trust_lambda: 0.90
+  trust_alpha: 0.35
+
+# Differential predictive coding
+differential:
+  use_differential_mode: false
+  surprise_threshold: 0.3
+  prior_decay: 0.95
+
+# Curriculum
+curriculum:
+  curriculum_level: 0
+  advancement_metric: "trust_consistency"
+  critical_period_steps: 1000
+
+# Memory / replay
+memory:
+  episodic_store_capacity: 10000
+  replay_buffer_size: 1000
+  rem_phase_ratio: 0.3
+  nrem_phase_ratio: 0.7
+
+# Training
+training:
+  learning_rate: 1.0e-4
+  weight_decay: 0.01
+  warmup_steps: 100
+  max_steps: 10000
+  gradient_accumulation_steps: 4
+  per_device_train_batch_size: 8
+  bf16: false
+  fp16: false
+
+# Live compaction
+compaction:
+  compaction_interval: 1000
+  importance_threshold: 0.05
+  safety_rollback: true

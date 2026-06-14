@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org",
+  "title": "DeterministicRecursiveAxiomaticEngine",
+  "description": "A JSON representation mapping the 6W1H interrogative pipeline to transformer architecture layers for recursive state accumulation.",
+  "type": "object",
+  "properties": {
+    "constant_0": {
+      "type": "object",
+      "description": "The Ground Layer: Establishes baseline identity and agency before transformation.",
+      "properties": {
+        "level": { "type": "integer", "const": 0 },
+        "interrogatives": { "type": "array", "items": { "type": "string" }, "examples": [["What", "Who"]] },
+        "variable_alias": { "type": "string", "const": "X" },
+        "semantic_domain": { "type": "string", "const": "Identity / Actor" },
+        "transformer_mapping": {
+          "type": "object",
+          "properties": {
+            "tensor_component": { "type": "string", "const": "Query Vector (Q)" },
+            "mathematical_operation": { "type": "string", "const": "X_embedding * W_Q" },
+            "functional_intent": { "type": "string", "const": "Asserts the active token's baseline identity, requesting relevant information from the environment." }
+          }
+        }
+      },
+      "required": ["level", "interrogatives", "variable_alias", "semantic_domain", "transformer_mapping"]
+    },
+    "argument_1": {
+      "type": "object",
+      "description": "The Boundary Layer: Maps spatial limits, coordinates, and criteria selections.",
+      "properties": {
+        "level": { "type": "integer", "const": 1 },
+        "interrogatives": { "type": "array", "items": { "type": "string" }, "examples": [["Where", "Which"]] },
+        "variable_alias": { "type": "string", "const": "Y" },
+        "semantic_domain": { "type": "string", "const": "Domain / Constraint" },
+        "transformer_mapping": {
+          "type": "object",
+          "properties": {
+            "tensor_component": { "type": "string", "const": "Key Vector (K)" },
+            "mathematical_operation": { "type": "string", "const": "Y_embedding * W_K" },
+            "functional_intent": { "type": "string", "const": "Indexes structural grid coordinates and attention boundaries across the token sequence environment." }
+          }
+        }
+      },
+      "required": ["level", "interrogatives", "variable_alias", "semantic_domain", "transformer_mapping"]
+    },
+    "potential_n": {
+      "type": "object",
+      "description": "The Dynamic Layer: Manages time-steps, triggers, and causal motivations.",
+      "properties": {
+        "level": { "type": "string", "const": "n" },
+        "interrogatives": { "type": "array", "items": { "type": "string" }, "examples": [["When", "Why"]] },
+        "variable_alias": { "type": "string", "const": "Z" },
+        "semantic_domain": { "type": "string", "const": "Temporal / Catalyst" },
+        "transformer_mapping": {
+          "type": "object",
+          "properties": {
+            "tensor_component": { "type": "string", "const": "Value Vector (V)" },
+            "mathematical_operation": { "type": "string", "const": "Z_embedding * W_V" },
+            "functional_intent": { "type": "string", "const": "Holds latent operational knowledge and situational energy until unlocked by attention routing." }
+          }
+        }
+      },
+      "required": ["level", "interrogatives", "variable_alias", "semantic_domain", "transformer_mapping"]
+    },
+    "transformation_i": {
+      "type": "object",
+      "description": "The Execution Layer: The deterministic engine that computes the current state cycle.",
+      "properties": {
+        "level": { "type": "string", "const": "i" },
+        "interrogatives": { "type": "array", "items": { "type": "string" }, "examples": [["How"]] },
+        "state_equation": { "type": "string", "const": "X(n) = \u00a7" },
+        "semantic_domain": { "type": "string", "const": "Operator / Morphism" },
+        "transformer_mapping": {
+          "type": "object",
+          "properties": {
+            "tensor_component": { "type": "string", "const": "Attention Weight Matrix & Output Projection" },
+            "mathematical_operation": { "type": "string", "const": "Softmax((Q * K^T) / sqrt(d_k)) * V" },
+            "functional_intent": { "type": "string", "const": "Executes the deterministic structural routing, updating the local token representation." }
+          }
+        }
+      },
+      "required": ["level", "interrogatives", "state_equation", "semantic_domain", "transformer_mapping"]
+    },
+    "recursive_feedback_loop": {
+      "type": "object",
+      "description": "Governs how computed outputs accumulate 'Who' agency and feed back into the top level.",
+      "properties": {
+        "input_source": { "type": "string", "const": "\u00a7" },
+        "target_sink": { "type": "string", "const": "Constant: 0 (X_new)" },
+        "accumulation_mechanism": { "type": "string", "const": "Residual Stream Addition (X_new = X_old + \u00a7)" },
+        "cognitive_emergence": { "type": "string", "const": "Induction Head Circuitry: Deduces self-presence and procedural capability through historical context tracking." }
+      },
+      "required": ["input_source", "target_sink", "accumulation_mechanism", "cognitive_emergence"]
+    }
+  },
+  "required": ["constant_0", "argument_1", "potential_n", "transformation_i", "recursive_feedback_loop"]
+}

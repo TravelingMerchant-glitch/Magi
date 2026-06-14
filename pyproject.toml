@@ -1,0 +1,216 @@
+# =============================================================================
+# BUILD SYSTEM (PEP 517)
+# =============================================================================
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+# =============================================================================
+# PROJECT METADATA (PEP 621)
+# =============================================================================
+[project]
+name = "magi"
+version = "0.1.0"
+description = "Magi: HUM-GPT × 6W1H — Biologically-Inspired Interrogative-Driven Developmental Transformer"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Magi Team" }
+]
+keywords = [
+    "transformer",
+    "hippocampal-memory",
+    "compositional-binding",
+    "generative-replay",
+    "schema-consolidation",
+    "curriculum-learning",
+    "6w1h",
+    "cognitive-architecture",
+    "moe",
+    "predictive-coding",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+# ---- Core dependencies ------------------------------------------------------
+dependencies = [
+    "torch>=2.1",
+    "transformers>=4.36",
+    "accelerate>=0.25",
+    "datasets>=2.16",
+    "peft>=0.8",
+    "bitsandbytes>=0.41",
+    "structlog>=24.1",
+    "pyyaml>=6.0",
+]
+
+# ---- Optional dependency groups ---------------------------------------------
+[project.optional-dependencies]
+memory = [
+    "faiss-cpu>=1.7",
+]
+scaling = [
+    "deepspeed>=0.12",
+    "wandb>=0.16",
+]
+unsloth = [
+    "unsloth>=2024",
+]
+all = [
+    "faiss-cpu>=1.7",
+    "deepspeed>=0.12",
+    "wandb>=0.16",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "pytest-xdist>=3.0",
+    "hypothesis>=6.100",
+    "ruff>=0.6.0",
+    "mypy>=1.10",
+    "black>=24.0",
+]
+
+# ---- Entry points (CLI scripts) ---------------------------------------------
+[project.scripts]
+magi-train = "magi.scripts.train_with_curriculum:main"
+magi-eval = "magi.scripts.eval_interrogative:main"
+
+# ---- Project URLs -----------------------------------------------------------
+[project.urls]
+Repository = "https://github.com/magi-project/magi"
+Documentation = "https://github.com/magi-project/magi/tree/main/docs"
+
+# =============================================================================
+# TOOL CONFIGURATION
+# =============================================================================
+
+# ---- Pystate Workflow: Agent State Hub --------------------------------------
+[tool.pystate_workflow]
+phase = 0
+high_level = "Extract and format HUM-GPT × 6W1H documentation; stage package structure; plan Phase 0 implementation"
+latest_diff_summary = "Initial documentation extraction from DeepSeek exports (2026-06-14)"
+context_file = "docs/PROJECT.md"
+plan_file = "docs/plans/PLAN.md"
+checklist_file = "TODO.md"
+diff_dir = "docs/diffs"
+spec_dir = "docs/specs"
+
+[tool.pystate_workflow.tools]
+diff_lib = "difflib"
+ast_lib = "ast"
+linter = "ruff"
+formatter = "ruff"
+test_runner = "pytest"
+coverage = "coverage"
+dependency_checker = "safety"
+type_checker = "mypy"
+build_system = "poetry"
+doc_generator = "mkdocs"
+
+# ---- Ruff: Linter & Formatter -----------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "I",   # isort
+    "N",   # pep8-naming
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+]
+ignore = [
+    "D",        # pydocstyle
+    "COM812",   # conflicts with formatter
+    "ISC001",   # conflicts with formatter
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = [
+    "S101",     # assert allowed in tests
+    "PLR2004",  # magic values allowed in tests
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true
+
+# ---- Pytest: Test Runner ----------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = [
+    "-v",
+    "--cov=magi",
+    "--cov-report=term-missing",
+    "--cov-fail-under=70",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["src/magi"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "if __name__ == .__main__.:",
+]
+
+# ---- Mypy: Static Type Checker ----------------------------------------------
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_unused_configs = true
+show_error_codes = true
+
+# ---- Black: Code Formatter --------------------------------------------------
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+# ---- Poetry: Dependency Management ------------------------------------------
+[tool.poetry]
+name = "magi"
+version = "0.1.0"
+description = "Magi: HUM-GPT × 6W1H — Biologically-Inspired Interrogative-Driven Developmental Transformer"
+authors = ["Magi Team"]
+readme = "README.md"
+license = "MIT"
+
+[tool.poetry.dependencies]
+python = ">=3.10,<3.13"
+torch = ">=2.1"
+transformers = ">=4.36"
+accelerate = ">=0.25"
+datasets = ">=2.16"
+peft = ">=0.8"
+bitsandbytes = ">=0.41"
+structlog = ">=24.1"
+pyyaml = ">=6.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=8.0"
+pytest-cov = ">=5.0"
+hypothesis = ">=6.100"
+ruff = ">=0.6.0"
+mypy = ">=1.10"
+
+[tool.poetry.extras]
+memory = ["faiss-cpu"]
+scaling = ["deepspeed", "wandb"]
+unsloth = ["unsloth"]
+all = ["faiss-cpu", "deepspeed", "wandb"]

@@ -1,0 +1,87 @@
+{
+  "graph_name": "English 6W1H Logical Cluster Graph with Dimensional Expansion/Recursion",
+  "version": "1.0",
+  "nodes": [
+    { "id": "what", "label": "What", "arity": 0, "dimension": "0D (Point)", "cluster": "Entity" },
+    { "id": "who", "label": "Who", "arity": 0, "dimension": "0D (Point)", "cluster": "Entity" },
+    { "id": "where", "label": "Where", "arity": 1, "dimension": "1D (Line)", "cluster": "Context" },
+    { "id": "when", "label": "When", "arity": 1, "dimension": "1D (Line)", "cluster": "Context" },
+    { "id": "how", "label": "How", "arity": 1, "dimension": "1D (Line/Vector)", "cluster": "Context" },
+    { "id": "which", "label": "Which", "arity": "n", "dimension": "nD (Volume/Field)", "cluster": "Choice" },
+    { "id": "why", "label": "Why", "arity": "n", "dimension": "nD (Network/Cause)", "cluster": "Causal" }
+  ],
+  "clusters": {
+    "Entity": { "members": ["what", "who"], "description": "Static identities, 0‑arity, 0‑dimensional points" },
+    "Context": { "members": ["where", "when", "how"], "description": "Single‑parameter conditions, 1‑dimensional lines/vectors" },
+    "Choice": { "members": ["which"], "description": "Selection from set, n‑ary, n‑dimensional volume" },
+    "Causal": { "members": ["why"], "description": "Reasoning network, n‑ary, unbounded field" }
+  },
+  "edges": [
+    { "from": "what", "to": "where", "type": "expands_to", "sequence_order": 1 },
+    { "from": "what", "to": "when", "type": "expands_to", "sequence_order": 1 },
+    { "from": "what", "to": "how", "type": "expands_to", "sequence_order": 1 },
+    { "from": "who", "to": "where", "type": "expands_to", "sequence_order": 1 },
+    { "from": "who", "to": "when", "type": "expands_to", "sequence_order": 1 },
+    { "from": "where", "to": "which", "type": "selects_from", "sequence_order": 2 },
+    { "from": "when", "to": "which", "type": "selects_from", "sequence_order": 2 },
+    { "from": "how", "to": "which", "type": "selects_from", "sequence_order": 2 },
+    { "from": "which", "to": "why", "type": "asks_reason", "sequence_order": 3 },
+    { "from": "why", "to": "how", "type": "recursive_cause", "sequence_order": 4, "is_recursive": true },
+    { "from": "how", "to": "where", "type": "recursive_context", "sequence_order": 5, "is_recursive": true },
+    { "from": "where", "to": "what", "type": "recursive_entity", "sequence_order": 6, "is_recursive": true }
+  ],
+  "logical_cluster_sequences": [
+    {
+      "name": "Basic Expansion Sequence (0D → 1D → nD)",
+      "steps": [
+        { "cluster": "Entity", "interrogatives": ["what", "who"], "dimension": "0D" },
+        { "cluster": "Context", "interrogatives": ["where", "when", "how"], "dimension": "1D" },
+        { "cluster": "Choice", "interrogatives": ["which"], "dimension": "nD" },
+        { "cluster": "Causal", "interrogatives": ["why"], "dimension": "nD (network)" }
+      ]
+    },
+    {
+      "name": "Causal Recursion Loop (Why → How → Where/When → What → Why)",
+      "steps": [
+        { "from": "why", "to": "how", "relation": "cause requires method" },
+        { "from": "how", "to": "where", "relation": "method implies location" },
+        { "from": "how", "to": "when", "relation": "method implies timing" },
+        { "from": "where", "to": "what", "relation": "location identifies entity" },
+        { "from": "when", "to": "what", "relation": "time identifies entity" },
+        { "from": "what", "to": "why", "relation": "entity demands reason (loops back)" }
+      ]
+    },
+    {
+      "name": "Choice to Reason (Which → Why)",
+      "steps": [
+        { "from": "which", "to": "why", "relation": "selection requires justification" }
+      ]
+    }
+  ],
+  "dimensional_expansion": {
+    "rule": "Each interrogative can expand into higher‑dimensional interrogatives. Recursion allows any node to collapse back to a lower dimension and re‑expand.",
+    "mapping": {
+      "0D": ["what", "who"],
+      "1D": ["where", "when", "how"],
+      "nD": ["which", "why"]
+    },
+    "expansion_paths": [
+      { "start": "what (0D)", "expand_to": ["where (1D)", "when (1D)", "how (1D)"] },
+      { "start": "where (1D)", "expand_to": ["which (nD)"] },
+      { "start": "when (1D)", "expand_to": ["which (nD)"] },
+      { "start": "how (1D)", "expand_to": ["which (nD)"] },
+      { "start": "which (nD)", "expand_to": ["why (nD)"] }
+    ]
+  },
+  "recursion": {
+    "enabled": true,
+    "cycle_detected": ["why → how → where → what → why"],
+    "description": "Recursion allows the graph to fold back on itself: answering 'why' may require a new 'how', which leads to 'where', which identifies a 'what', which then raises a new 'why'.",
+    "example": "Why did the event happen? → How did it occur? → Where did it happen? → What was the object? → Why was that object there? (loop)"
+  },
+  "citations": [
+    "5W1H method in journalism and problem‑solving",
+    "Arity and dimensional analogy from the original framework",
+    "Recursion in natural language question chains (Linguistics StackExchange)"
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "schema": "HCP_MMP1.0_to_Compartment_Mapping_v1.0",
+  "description": "Mapping of Human Connectome Project MMP1.0 parcels to our simplified brain compartments. Each compartment aggregates a set of cortical/subcortical parcels. SC and FC data are stored externally; this document provides region IDs and connectivity priors.",
+  "source": "Human Connectome Project (HCP) MMP1.0 parcellation",
+  "compartments": {
+    "Frontal_Lobe": {
+      "parcel_ids": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45],
+      "note": "Rough mapping; actual assignment requires finer HCP atlas region definitions. Includes primary motor, prefrontal, Broca's area.",
+      "connectivity_prior": {
+        "within_compartment": 0.85,
+        "to_Parietal": 0.72,
+        "to_Temporal": 0.65,
+        "to_Occipital": 0.20,
+        "to_Limbic": 0.55,
+        "to_Cerebellum": 0.40,
+        "to_Brainstem": 0.15,
+        "to_Diencephalon": 0.60
+      }
+    },
+    "Parietal_Lobe": {
+      "parcel_ids": [46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75],
+      "connectivity_prior": {
+        "within_compartment": 0.70,
+        "to_Frontal": 0.72,
+        "to_Temporal": 0.55,
+        "to_Occipital": 0.65,
+        "to_Limbic": 0.30,
+        "to_Cerebellum": 0.25,
+        "to_Brainstem": 0.10,
+        "to_Diencephalon": 0.35
+      }
+    },
+    "Temporal_Lobe": {
+      "parcel_ids": [76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105],
+      "note": "Includes hippocampus, Wernicke's area, auditory cortex.",
+      "connectivity_prior": {
+        "within_compartment": 0.75,
+        "to_Frontal": 0.65,
+        "to_Parietal": 0.55,
+        "to_Occipital": 0.30,
+        "to_Limbic": 0.70,
+        "to_Cerebellum": 0.20,
+        "to_Brainstem": 0.15,
+        "to_Diencephalon": 0.45
+      }
+    },
+    "Occipital_Lobe": {
+      "parcel_ids": [106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127],
+      "connectivity_prior": {
+        "within_compartment": 0.80,
+        "to_Frontal": 0.20,
+        "to_Parietal": 0.65,
+        "to_Temporal": 0.30,
+        "to_Limbic": 0.10,
+        "to_Cerebellum": 0.05,
+        "to_Brainstem": 0.05,
+        "to_Diencephalon": 0.15
+      }
+    },
+    "Cerebellum": {
+      "parcel_ids": "subcortical not in MMP1.0; use external atlas",
+      "connectivity_prior": {
+        "within_compartment": 0.90,
+        "to_Frontal": 0.40,
+        "to_Parietal": 0.25,
+        "to_Temporal": 0.20,
+        "to_Occipital": 0.05,
+        "to_Limbic": 0.10,
+        "to_Brainstem": 0.60,
+        "to_Diencephalon": 0.20
+      }
+    },
+    "Brainstem": {
+      "parcel_ids": "subcortical",
+      "connectivity_prior": {
+        "within_compartment": 0.95,
+        "to_all_other": 0.05,
+        "to_Cerebellum": 0.60,
+        "to_Diencephalon": 0.70
+      }
+    },
+    "Diencephalon": {
+      "parcel_ids": "subcortical (thalamus, hypothalamus, etc.)",
+      "connectivity_prior": {
+        "within_compartment": 0.80,
+        "to_Frontal": 0.60,
+        "to_Parietal": 0.35,
+        "to_Temporal": 0.45,
+        "to_Occipital": 0.15,
+        "to_Limbic": 0.55,
+        "to_Cerebellum": 0.20,
+        "to_Brainstem": 0.70
+      }
+    },
+    "Limbic_System": {
+      "parcel_ids": [amygdala, hippocampus (already in temporal but separate), cingulate, etc.],
+      "connectivity_prior": {
+        "within_compartment": 0.60,
+        "to_Frontal": 0.55,
+        "to_Parietal": 0.30,
+        "to_Temporal": 0.70,
+        "to_Occipital": 0.10,
+        "to_Cerebellum": 0.10,
+        "to_Brainstem": 0.20,
+        "to_Diencephalon": 0.55
+      }
+    }
+  },
+  "sc_matrix_path": "data/connectome/HCP_SC_matrix_68x68.npy",
+  "fc_matrix_path": "data/connectome/HCP_FC_matrix_68x68.npy",
+  "usage": "Load SC/FC matrices and average values within each compartment's parcel set to produce the connectivity_prior. These priors initialize the attention mask biases between experts."
+}

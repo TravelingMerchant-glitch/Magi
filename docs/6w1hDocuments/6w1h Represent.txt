@@ -1,0 +1,20 @@
+Constant: 0 
+What,who
+[Identity/Actor]
+(X)
+---
+Argument: 1
+Where,Which 
+[Domain/Constraint]
+(Y)
+---
+Potential: n
+When,Why
+[Temporal/Catalyst]
+(Z)
+---
+Transformation: i
+How
+[Operator/Morphism]
+X(n) = [§]
+---
